@@ -1,339 +1,192 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><meta name="color-scheme" content="light dark"><title>Scorecard design previews · Tower Scorecard</title><style>:root {
- color-scheme: light;
- --ink:#1b2535; --muted:#526176; --line:#d6dfe8; --panel:#fff; --canvas:#f1f4f7; --accent:#155abc;
- --accent-soft:#e8f1ff; --positive:#146444; --warning:#865500; --negative:#a73544;
- --soft-ink:#35455c; --chrome:#fbfcfe; --banner:#e5edf8; --banner-ink:#264364;
- --rule:#c1cfdc; --elevation:0 1px 2px #23344909,0 4px 18px #23344905;
- --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
- --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
- font:14px/1.5 var(--sans); background:var(--canvas);color:var(--ink);
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>Weekly 2026 scorecard previews</title><style>* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #16191f;
+  background: white;
+  --navy: #232652;
+  --rule: #eaebec;
+  --pad: 18px;
+  --sheet-width: 1470px;
 }
-:root[data-theme=dark] {
- color-scheme:dark;
- --ink:#eff4fb; --muted:#a5b6cb; --line:#344459; --panel:#1a2432; --canvas:#101823; --accent:#8dbbff;
- --accent-soft:#1b3453; --positive:#7de1af; --warning:#efc47b; --negative:#ff9fa9;
- --soft-ink:#d0dbea; --chrome:#151e2a; --banner:#1a2a3c; --banner-ink:#c0d4ed;
- --rule:#52647c; --elevation:0 1px 2px #03071018,0 4px 18px #03071012;
-}
-*,*::before,*::after {box-sizing:border-box}
-body {margin:0; min-width:0}
-h1,h2,h3,p,dl,dd {margin:0}
-h1,h2,h3 {line-height:1.18; text-wrap:balance}
-a {color:var(--accent); text-underline-offset:.18em}
-button,select,summary {font-family:inherit}
-button,select {font-size:13px; color:var(--ink); background:var(--panel);border:1px solid var(--line);border-radius:8px}
-button:not(:disabled),select,summary {cursor:pointer}
-button:disabled {opacity:.45}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
-[hidden] {display:none!important}
-.sr-only,.skip:not(:focus) {position:absolute;width:1px;height:1px;margin:-1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}
-.skip:focus {position:fixed;top:8px;left:8px;background:var(--panel);padding:12px 20px;z-index:80}
-.notice {background:var(--banner);color:var(--banner-ink);border-bottom:1px solid var(--line)}
-.notice-inner,.bar-inner,.workspace {width:min(100%,1488px);margin-inline:auto;padding-inline:clamp(16px,3.6vw,56px)}
-.notice-inner {display:flex;gap:8px;align-items:start;padding-block:8px;font-size:11.5px;line-height:1.45;font-weight:500}
-.notice-inner svg {flex:none;margin-top:1px}
-.topbar {background:var(--chrome);border-bottom:1px solid var(--line)}
-.bar-inner {min-height:56px;display:flex;align-items:center;gap:14px}
-.brand {display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:20px;font-weight:730;letter-spacing:-.85px;text-decoration:none}
-.brandmark {width:29px;height:30px;border-radius:8px;color:#fff;background:#2056a2;display:grid;place-items:center}
-.bar-rule {width:1px;height:16px;background:var(--line);margin:0 2px}
-.app-name {font-size:13px;color:var(--muted);font-weight:540}
-.bar-end {margin-left:auto;display:flex;align-items:center;gap:14px}
-.index-link,.theme-switch {display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:600;color:var(--soft-ink);text-decoration:none;min-height:36px}
-.index-link:hover,.brand:hover {color:var(--accent)}
-.theme-switch {min-width:36px;padding:0;border-color:var(--line);border-radius:9px;box-shadow:var(--elevation)}
-.theme-switch:hover {border-color:var(--accent);color:var(--accent)}
-:root[data-theme=dark] .theme-moon,:root:not([data-theme=dark]) .theme-sun {display:none}
-.workspace {padding-block:26px 24px}
-main {min-width:0}
-.eyebrow {font:650 10px/1.4 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
-.intro {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}
-.intro h1 {font-size:clamp(26px,2.3vw,36px);font-weight:690;letter-spacing:-1.2px}
-.intro p {margin-top:4px;color:var(--muted);font-size:13px}
-.period-badge {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}
-#controls {display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 20px;min-width:0}
-.dept-chips {display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:color-mix(in srgb,var(--line) 55%,var(--canvas));border:1px solid var(--line);border-radius:10px;min-width:0}
-.dept-chips button {border:1px solid transparent;background:transparent;color:var(--soft-ink);font-weight:570;font-size:12px;min-height:33px;padding:5px 11px;white-space:nowrap}
-.dept-chips button:hover {background:var(--panel);color:var(--accent)}
-.dept-chips button[aria-pressed=true] {background:var(--panel);border-color:var(--line);color:var(--accent);box-shadow:0 1px 3px #1c2b3a12}
-.dept-chips button:focus-visible {outline-offset:-2px}
-.week-field {display:flex;gap:8px;align-items:center;flex:none}
-.week-field label {font-weight:570;font-size:12px;color:var(--muted)}
-.week-field select {max-width:100%;min-height:38px;padding:7px 8px;font-weight:610;letter-spacing:-.15px}
-.week-field button {min-width:40px;min-height:38px}
-.panel {background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--elevation)}
-.scroll-table {overflow:auto;min-width:0}
-.num,table {font-variant-numeric:tabular-nums}
-.roster-table {width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
-.roster-table th,.roster-table td {padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-weight:480}
-.roster-table thead th {font-weight:590;color:var(--muted);font-size:11px;background:var(--canvas)}
-.roster-table tr>:first-child {text-align:left}
-.roster-table tbody th,.roster-table tfoot th {font-weight:610}
-.roster-table tbody tr:hover {background:color-mix(in srgb,var(--accent-soft) 50%,var(--panel))}
-.roster-table tfoot [data-kind=tech] {background:var(--canvas)}
-.roster-table tfoot [data-kind=all] {background:var(--accent-soft)}
-.roster-table tfoot [data-kind=all]>* {font-weight:700;border-bottom:0}
-.crm-box {padding:14px 17px;margin:18px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:11px;font-size:12px}
-.crm-box p {color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-.crm-row {display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap}
-.crm-row strong {color:var(--positive)}
-.crm-row span {color:var(--muted);font-size:11px}
-.crm-box[data-match=false] strong {color:var(--negative)}
-.footer {border-top:1px solid var(--line);margin-top:22px;padding-top:14px;color:var(--muted);font-size:11.5px;line-height:1.65}
-.footer p:first-child {margin-bottom:5px}
-.footer strong {color:var(--soft-ink);font-weight:650}
-@media(max-width:1150px) {
- #controls {flex-wrap:wrap}
-}
-@media(max-width:700px) {
- .notice-inner {font-size:10.5px;padding-block:7px;gap:6px}
- .bar-inner {min-height:47px;gap:8px}
- .bar-end {gap:12px}
- .brand {font-size:18px}
- .brandmark {height:26px;width:26px}
- .app-name {font-size:12px}
- .brandmark svg {width:19px}
- .workspace {padding-block:17px 24px}
- .intro {align-items:start;margin-bottom:12px}
- .intro h1 {font-size:26px}
- .intro p {font-size:12px;line-height:1.45}
- .period-badge {display:none}
- #controls {display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:14px}
- .dept-chips {max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;scroll-padding:4px}
- .dept-chips button {min-height:36px}
- .week-field {align-self:start}
- .week-field select {font-size:13px;min-height:36px}
- .crm-box {padding:12px 14px}
- .roster-table th,.roster-table td {padding:10px 12px}
-}
-@media(max-width:385px) {
- .bar-inner {gap:6px}
- .bar-end {gap:9px}
- .index-link {font-size:11.5px}
-}
-.home-intro {display:flex;align-items:end;justify-content:space-between;gap:22px;margin:8px 0 26px}
-.home-intro .eyebrow {margin-bottom:8px;color:var(--accent)}
-.home-intro h1 {font-size:clamp(32px,3vw,46px);letter-spacing:-1.8px;font-weight:675}
-.home-intro p {color:var(--muted);font-size:14px;margin-top:7px}
-.home-period {text-align:right;flex:none;padding-bottom:2px}
-.home-period b {font-weight:600;display:block;color:var(--ink)}
-.home-period span {color:var(--muted);font-size:12px}
-.gallery {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.gallery-card {background:var(--panel);overflow:hidden;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;box-shadow:var(--elevation);grid-column:span 2}
-.gallery-card:nth-child(-n+2) {grid-column:span 3}
-.gallery-card:hover {border-color:var(--accent)}
-.gallery-card:hover .open-arrow {color:var(--accent);background:var(--accent-soft)}
-.gallery-caption {padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:start;gap:0 8px;flex:auto}
-.gallery-caption h2 {font-size:18px;line-height:1.3;letter-spacing:-.45px}
-.gallery-caption p {font-size:12.5px;color:var(--muted);margin-top:4px;grid-column:1}
-.open-arrow {grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--canvas);color:var(--soft-ink);align-self:center}
-.mini {height:142px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);padding:15px 26px;user-select:none}
-.mini-grid {background:color-mix(in srgb,var(--accent-soft) 65%,var(--canvas))}
-.mini-dashboard {container-type:inline-size;background:color-mix(in srgb,var(--accent) 13%,var(--canvas))}
-.mini-leaderboard {background:color-mix(in srgb,var(--positive) 10%,var(--canvas))}
-.mini-trends {background:color-mix(in srgb,#9e94cd 16%,var(--canvas))}
-.mini-compact {background:color-mix(in srgb,var(--warning) 10%,var(--canvas))}
-.mini-sheet,.mini-kpis,.mini-people,.mini-chart,.mini-phone {width:min(100%,410px);font-variant-numeric:tabular-nums}
-.mini-sheet {border:1px solid var(--rule);border-radius:7px;overflow:hidden;box-shadow:var(--elevation)}
-.mini-sheet>div {display:grid;grid-template-columns:1.6fr repeat(3,1fr);background:var(--panel);border-bottom:1px solid var(--line)}
-.mini-sheet>div:last-child {border:0}
-.mini-sheet span {padding:3px 9px;text-align:right;border-right:1px solid var(--line);font-size:10px;line-height:1.5}
-.mini-sheet span:first-child {text-align:left;font-weight:620}
-.mini-sheet span:last-child {border:0}
-.mini-sheet .mini-head {background:var(--canvas);font-weight:640;color:var(--muted)}
-.mini-kpis {display:grid;grid-template-columns:1.4fr 1.18fr 1fr .9fr;gap:6px;align-items:stretch}
-.mini-kpis>div {background:var(--panel);border-radius:8px;border:1px solid var(--line);padding:7px;min-width:0}
-.mini-kpis>div:first-child {background:#183e69;color:white;border-color:#183e69}
-.mini-kpis span,.mini-people small {display:block;font-size:10px}
-.mini-kpis b {font-size:clamp(13px,1.3vw,20px);display:block;margin:2px 0;letter-spacing:-.5px}
-.mini-strip {display:flex;height:16px;align-items:end;gap:3px}
-.mini-strip i {flex:1;background:#a9cfff;border-radius:2px 2px 0 0}
-.mini-people {display:flex;gap:6px;max-width:300px}
-.mini-people>div {background:var(--panel);border:1px solid var(--line);flex:1;border-radius:7px;min-width:0;padding:8px}
-.mini-people span {font-size:10px;color:var(--muted)}
-.mini-people b {display:block;font-size:12px}
-.mini-people small {color:var(--positive);font-weight:620;margin-top:5px;font-size:11px}
-.mini-chart {max-width:315px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
-.mini-chart b {font-size:10px;color:var(--muted)}
-.mini-chart svg {width:100%;height:62px;display:block}
-.mini-phone {width:162px;padding:6px 9px;border:2px solid var(--soft-ink);border-radius:13px;background:var(--panel)}
-.mini-phone .phone-nav {display:flex;justify-content:space-between;font-weight:680;font-size:10px;border-bottom:1px solid var(--line);padding-bottom:3px}
-.mini-phone .phone-row {font-size:10px;display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--line)}
-.mini-phone .phone-team {font-size:9px;padding:3px 6px;background:var(--accent-soft);color:var(--accent);margin-top:3px;border-radius:3px}
-@container (max-width:380px) {
- .mini-kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:280px}
- .mini-kpis>div {padding:3px 7px}
- .mini-kpis b {margin:0;font-size:14px;line-height:1.2}
- .mini-strip {height:6px}
-}
-@media(max-width:850px) {
- .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
- .gallery .gallery-card {grid-column:span 1}
- .home-period {display:none}
-}
-@media(max-width:580px) {
- .gallery {display:flex;flex-direction:column;gap:14px}
- .home-intro {margin:3px 0 17px}
- .home-intro h1 {font-size:31px}
- .home-intro p {font-size:13px}
- .mini {height:120px}
-}
-</style></head>
-<body data-page="index"><a href="#main" class="skip">Skip to content</a><div class="notice"><div class="notice-inner"><svg class="" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.3"/></svg><span>Design preview. Sample data: Plumbing W48 matches a read-only Apollo CRM pull; other weeks and departments are derived from Tower's read-only CRM cache (revenue incl. fee-only jobs; sold at current minimums). Technician names anonymized. Illustrative, not an official report.</span></div></div>
-<header class="topbar"><div class="bar-inner"><a class="brand" href="index.html" aria-label="Tower preview gallery"><span class="brandmark"><svg class="" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V9l5-3v11M10 17V5l5-3v15M17 17v-8l4-2v10M2 20h20" /></svg></span>Tower</a><span class="bar-rule" aria-hidden="true"></span><span class="app-name">Scorecards</span><div class="bar-end"><button id="theme-toggle" class="theme-switch" type="button" aria-label="Dark theme" title="Toggle light or dark theme"><svg class="theme-moon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.7 14a8.4 8.4 0 0 1-9.8-10 8.6 8.6 0 1 0 9.8 10Z"/></svg><svg class="theme-sun" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></div></div></header>
-<div class="workspace"><main id="main" tabindex="-1"><div class="home-intro"><div><div class="eyebrow">Weekly operations</div><h1>Scorecard design previews</h1><p>Five ways to review department results and the technicians behind them.</p></div><div class="home-period"><b>W44–W48</b><span>Oct 26 – Nov 29, 2026 · Pacific</span></div></div><div class="gallery"><a class="gallery-card" href="1-grid.html"><div class="mini mini-grid" aria-hidden="true"><div class="mini-sheet"><div class="mini-head"><span>All jobs</span><span>W46</span><span>W47</span><span>W48</span></div><div><span>Appointments</span><span>22</span><span>18</span><span>20</span></div><div><span>Sold jobs</span><span>18</span><span>9</span><span>17</span></div><div><span>Fee-only jobs</span><span>3</span><span>6</span><span>2</span></div><div><span>Closing</span><span>81.8%</span><span>50.0%</span><span>85.0%</span></div></div></div><div class="gallery-caption"><h2>Weekly grid</h2><p>Compare weekly metrics and expand a row to see each technician.</p><span class="open-arrow"><svg class="" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="gallery-card" href="2-dashboard.html"><div class="mini mini-dashboard" aria-hidden="true"><div class="mini-kpis"><div><span>Revenue</span><b>$8,091.46</b><div class="mini-strip"><i style="height:22.803%"></i><i style="height:100.000%"></i><i style="height:91.520%"></i><i style="height:39.051%"></i><i style="height:47.937%"></i></div></div><div><span>Appointments</span><b>20</b></div><div><span>Fee-only jobs</span><b>2</b></div><div><span>Closing</span><b>85.0%</b></div></div></div><div class="gallery-caption"><h2>Department dashboard</h2><p>Compare week-over-week changes and open any department’s technician table.</p><span class="open-arrow"><svg class="" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="gallery-card" href="3-leaderboard.html"><div class="mini mini-leaderboard" aria-hidden="true"><div class="mini-people"><div><span>#1 · ADL</span><b>Tech 2</b><small>$529</small><span>Fee-only jobs 0</span></div><div><span>#2 · ADL</span><b>Tech 1</b><small>$476</small><span>Fee-only jobs 0</span></div><div><span>#3 · ADL</span><b>Tech 3</b><small>$348</small><span>Fee-only jobs 0</span></div></div></div><div class="gallery-caption"><h2>Tech leaderboard</h2><p>Rank technicians by ADL, closing ratio, or revenue against department benchmarks.</p><span class="open-arrow"><svg class="" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="gallery-card" href="4-trends.html"><div class="mini mini-trends" aria-hidden="true"><div class="mini-chart"><b>Revenue · W44–W48</b><svg viewBox="0 0 248 60" aria-hidden="true"><path d="M8 12H240M8 34H240M8 55H240" stroke="var(--line)"/><polyline points="8,45.19 66,12.00 124,15.65 182,38.21 240,34.39" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="8" cy="45.19" r="2.8" fill="var(--accent)" /><circle cx="66" cy="12.00" r="2.8" fill="var(--accent)" /><circle cx="124" cy="15.65" r="2.8" fill="var(--accent)" /><circle cx="182" cy="38.21" r="2.8" fill="var(--accent)" /><circle cx="240" cy="34.39" r="2.8" fill="var(--accent)" /></svg></div></div><div class="gallery-caption"><h2>Chart-first trends</h2><p>Track five weeks of department performance alongside technician sparklines.</p><span class="open-arrow"><svg class="" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="gallery-card" href="5-compact.html"><div class="mini mini-compact" aria-hidden="true"><div class="mini-phone"><div class="phone-nav"><span>Plumbing</span><span>W48</span></div><div class="phone-row"><span>Tech 1</span><span>4/4 sold</span></div><div class="phone-row"><span>Tech 4</span><span>2/3 sold</span></div><div class="phone-row"><span>Tech 3</span><span>6/6 sold</span></div><div class="phone-team">Team · 16 sold · Fee-only jobs 1</div></div></div><div class="gallery-caption"><h2>Compact scorecard</h2><p>Step through weeks and open technician details in a phone-first view.</p><span class="open-arrow"><svg class="" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a></div><section id="reconciliation" aria-label="Plumbing sample reconciliation"></section></main><footer class="footer"><p><strong>PL Scorecard 2025–2026</strong> · Weekly 2026 · Monday–Sunday, Pacific time</p>
-<p><strong>Metric definitions.</strong> Appointments are jobs scheduled/run. Revenue is the total sale on all non-cancelled jobs, including fee-only jobs (CRM Invoiced). Sold counts jobs with a sale ≥ the department’s current minimum. Fee-only jobs have a sale above $0 and below that minimum. They count toward appointments and revenue and are excluded from sold. Closing ratio = sold ÷ appointments. ADL = revenue ÷ appointments. Average ticket (AVT) = revenue ÷ sold. Cancellations are reported at team or department level. Days worked count days with at least one scheduled job. Team days are the sum of technician days. Cancel % = cancels ÷ (appointments + cancels) where known. A dash indicates an unavailable value or zero denominator.</p>
-<p><strong>Current sold minimums.</strong> Plumbing Reg $150, HE $150 · Air Duct Cleaning Res $130, Dryer $129, Com $130 · Appliance Repair – Low End $155 · Appliance Repair – High End $130 · HVAC $150 · Electrical $130</p>
-<details><summary>Sample data source</summary><p>Sample data. Plumbing W48 = read-only Apollo CRM pull (Dec 4, 2026). Other weeks and departments = Tower read-only cache (crm_assignment_log + crm_job_financials), derived by scheduled date; revenue = sale on all non-cancelled jobs (fee-only included); sold = sale at or above the department's current minimum, cancellations by scheduled date. Technicians are labeled Tech N within each department. Not an official report.</p></details>
-<p>Access: department leads/managers see their own departments; admins see all</p><p><strong>Build: revenue rules v2 (Dec 5, 2026)</strong></p></footer></div>
-<script type="application/json" id="scorecard-data">{"meta":{"label":"Sample data. Plumbing W48 = read-only Apollo CRM pull (Dec 4, 2026). Other weeks and departments = Tower read-only cache (crm_assignment_log + crm_job_financials), derived by scheduled date; revenue = sale on all non-cancelled jobs (fee-only included); sold = sale at or above the department's current minimum, cancellations by scheduled date. Technicians are labeled Tech N within each department. Not an official report.","weeks":[{"n":44,"start":"2026-10-26"},{"n":45,"start":"2026-11-02"},{"n":46,"start":"2026-11-09"},{"n":47,"start":"2026-11-16"},{"n":48,"start":"2026-11-23"}],"groups":{"plumbing":"Plumbing","adc":"Air Duct Cleaning","ar_le":"Appliance Repair - Low End","ar_he":"Appliance Repair - High End","hvac":"HVAC","electrical":"Electrical"},"sold_minimums":{"plumbing":"Reg $150, HE $150","adc":"Res $130, Dryer $129, Com $130","ar_le":"$155","ar_he":"$130","hvac":"$150","electrical":"$130"}},"data":{"plumbing":{"2026-10-26":[{"tech":"Tech 1","kind":"tech","appts":9,"sold":1,"revenue":612.0,"fee_only":3,"days":4,"cancelled":0},{"tech":"Tech 3","kind":"tech","appts":7,"sold":2,"revenue":928.0,"fee_only":2,"days":6,"cancelled":0},{"tech":"Unassigned","kind":"unassigned","appts":1,"sold":0,"revenue":0.0,"fee_only":0,"days":1,"cancelled":12},{"tech":"Tech 2","kind":"tech","appts":11,"sold":6,"revenue":2309.0,"fee_only":0,"days":7,"cancelled":0}],"2026-11-02":[{"tech":"Tech 1","kind":"tech","appts":10,"sold":4,"revenue":12536.5,"fee_only":0,"days":6,"cancelled":0},{"tech":"Tech 6","kind":"tech","appts":1,"sold":0,"revenue":149.0,"fee_only":1,"days":1,"cancelled":0},{"tech":"Tech 3","kind":"tech","appts":2,"sold":1,"revenue":325.0,"fee_only":0,"days":2,"cancelled":0},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"fee_only":0,"days":0,"cancelled":5},{"tech":"Tech 2","kind":"tech","appts":9,"sold":6,"revenue":3869.0,"fee_only":0,"days":5,"cancelled":0}],"2026-11-09":[{"tech":"Tech 1","kind":"tech","appts":7,"sold":7,"revenue":6321.69,"fee_only":0,"days":6,"cancelled":0},{"tech":"Tech 6","kind":"tech","appts":2,"sold":1,"revenue":634.0,"fee_only":1,"days":2,"cancelled":0},{"tech":"Tech 4","kind":"tech","appts":4,"sold":4,"revenue":2049.5,"fee_only":0,"days":4,"cancelled":0},{"tech":"Tech 3","kind":"tech","appts":3,"sold":3,"revenue":1215.0,"fee_only":0,"days":3,"cancelled":0},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"fee_only":0,"days":0,"cancelled":7},{"tech":"Tech 2","kind":"tech","appts":6,"sold":3,"revenue":5228.0,"fee_only":2,"days":5,"cancelled":0}],"2026-11-16":[{"tech":"Tech 1","kind":"tech","appts":6,"sold":4,"revenue":2870.65,"fee_only":2,"days":6,"cancelled":0},{"tech":"Tech 6","kind":"tech","appts":2,"sold":1,"revenue":330.0,"fee_only":1,"days":2,"cancelled":0},{"tech":"Tech 4","kind":"tech","appts":1,"sold":0,"revenue":0.0,"fee_only":0,"days":1,"cancelled":0},{"tech":"Tech 3","kind":"tech","appts":4,"sold":2,"revenue":1542.0,"fee_only":2,"days":3,"cancelled":0},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"fee_only":0,"days":0,"cancelled":2},{"tech":"Tech 2","kind":"tech","appts":5,"sold":2,"revenue":1849.0,"fee_only":1,"days":4,"cancelled":0}],"2026-11-23":[{"tech":"Tech 1","kind":"tech","appts":4,"sold":4,"revenue":1903.71,"fee_only":0,"days":3,"cancelled":null},{"tech":"Tech 4","kind":"tech","appts":3,"sold":2,"revenue":852.75,"fee_only":1,"days":3,"cancelled":null},{"tech":"Tech 3","kind":"tech","appts":6,"sold":6,"revenue":2090.0,"fee_only":0,"days":5,"cancelled":null},{"tech":"OOSA Plumbing","kind":"oosa","appts":2,"sold":1,"revenue":599.0,"fee_only":1,"days":2,"cancelled":null},{"tech":"Tech 2","kind":"tech","appts":5,"sold":4,"revenue":2646.0,"fee_only":0,"days":4,"cancelled":null}]}},"plumbing_w48_check":{"team":{"appts":20,"sold":17,"closing":0.85,"revenue":8091.46,"adl":404.57,"avg_ticket":475.97,"cancels":11,"cancels_reg":7,"cancels_he":4,"potentials":54,"tech_days":17,"collected":5597.46},"source":"CRM Summary for Technician / Summary Booked, Dec 4 2026"}}</script><script>'use strict';
+body { margin: 0; }
+button, select, input { font: inherit; }
+button, select { background: #fff; color: #242632; border: 1px solid #bcc0c6; border-radius: 4px; }
+button, select, .check { cursor: pointer; }
+button { padding: 5px 10px; }
+button:hover, select:hover { border-color: #626979; }
+:focus-visible { outline: 2px solid #3267b2; outline-offset: 1px; }
+.banner { font-size: 12px; line-height: 1.5; color: #454753; background: #f4f4f6; padding: 8px var(--pad); border-bottom: 1px solid #dedfe3; }
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 15px var(--pad) 12px; }
+.intro a { font-size: 12px; color: #41466d; text-underline-offset: 3px; }
+h1 { color: #20223c; font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.45px; }
+.toolbar { font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 6px var(--pad) 10px; background: white; }
+.department, .check, .density, .buttons, .segmented { display: inline-flex; align-items: center; gap: 6px; }
+.department select { padding: 4px 22px 4px 7px; max-width: 100%; }
+.check input { accent-color: var(--navy); }
+.density { gap: 8px; }
+.segmented { gap: 0; }
+.segmented button { border-radius: 0 4px 4px 0; }
+.segmented button:first-child { border-radius: 4px 0 0 4px; }
+.segmented button + button { margin-left: -1px; }
+.segmented button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; z-index: 1; }
+.legend { font-size: 12px; line-height: 1.55; display: flex; flex-wrap: wrap; gap: 3px 20px; padding: 0 var(--pad) 9px; color: #434550; }
+.legend b { color: #242632; margin-right: 4px; }
+.swatch { display: inline-block; width: 10px; height: 10px; margin: 0 1px 0 5px; border: 1px solid #9998; }
+.swatch.good, #sheet .week-good { background: #e1efdf; }
+.swatch.warn, #sheet .week-warn { background: #fff0cd; }
+.swatch.bad, #sheet .week-bad { background: #f8dedc; }
 
-const SOURCE = JSON.parse(document.getElementById('scorecard-data').textContent);
-const W = SOURCE.meta.weeks;
-const G = Object.fromEntries(Object.entries(SOURCE.meta.groups).map(([key, name]) => [key, name.replace(' - ', ' – ')]));
-const BANDS = {
-  plumbing: {adl: [600, 450], closing: [.55, .50]},
-  ar_le: {adl: [280, 250], closing: [.50, .50]},
-  ar_he: {adl: [1000, 800], closing: [.50, .50]},
-  electrical: {adl: [500, 350], closing: [.65, .40]}
-};
-const S = {group: 'plumbing', wi: W.length - 1};
-const currencyWhole = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
-const currencyCents = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
-const countFormat = new Intl.NumberFormat('en-US');
-const percentFormat = new Intl.NumberFormat('en-US', {style:'percent', minimumFractionDigits:1, maximumFractionDigits:1});
-const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-function dateRange(wi) {
-  const start = new Date(W[wi].start + 'T00:00:00Z');
-  const end = new Date(start);
-  end.setUTCDate(end.getUTCDate() + 6);
-  const label = date => date.toLocaleDateString('en-US', {month:'short',day:'numeric',timeZone:'UTC'});
-  return label(start) + '–' + (start.getUTCMonth() === end.getUTCMonth() ? end.getUTCDate() : label(end));
+.sheet-viewport {
+  overflow: auto; margin-inline: var(--pad); border: 1px solid #d0d1d5;
+  max-height: calc(100vh - 164px); max-height: max(48vh, calc(100dvh - 164px));
+  scrollbar-color: #a9abb7 #f4f4f6;
 }
-function fmt(metric, num, precise=false) {
-  if (!Number.isFinite(num)) return '—';
-  if (metric === 'closing' || metric === 'cancelPct') return percentFormat.format(num);
-  if (metric === 'revenue' || ((metric === 'adl' || metric === 'avt') && precise)) return currencyCents.format(num);
-  if (metric === 'adl' || metric === 'avt') return currencyWhole.format(num);
-  return countFormat.format(num);
+body[data-variant="1"] .sheet-viewport { max-height: max(52vh, calc(100dvh - 106px)); }
+body[data-variant="4"] .sheet-viewport { max-height: max(47vh, calc(100dvh - 188px)); }
+body[data-variant="2"] { min-width: var(--sheet-width); }
+body[data-variant="2"] :is(.banner,.intro,.toolbar) { max-width: 100vw; }
+body[data-variant="2"] .notes { max-width: calc(100vw - 2 * var(--pad)); }
+body[data-variant="2"] .toolbar { position: sticky; top: 0; left: 0; z-index: 9; border-bottom: 1px solid #dcdee3; padding-block: 8px; }
+body[data-variant="2"] .sheet-viewport { overflow: visible; margin-inline: 0; max-height: none; border: 0; width: var(--sheet-width); }
+body[data-variant="2"] #sheet thead th { top: var(--toolbar-height, 44px); }
+#sheet {
+  width: var(--sheet-width); table-layout: fixed; border-collapse: separate; border-spacing: 0;
+  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.16; color: #000;
 }
-function rows(g, wi) { return SOURCE.data[g][W[wi].start]; }
-function sumRows(list) {
-  let appts=0, sold=0, feeOnly=0, cents=0, days=0, cancelled=0;
-  let hasCancels = list.length > 0;
-  for (const r of list) {
-    appts += r.appts;
-    sold += r.sold;
-    feeOnly += r.fee_only;
-    cents += Math.round(r.revenue * 100);
-    days += r.days;
-    if (r.cancelled == null) hasCancels = false;
-    else cancelled += r.cancelled;
-  }
-  const revenue = cents / 100;
-  return {appts, sold, fee_only:feeOnly, days, revenue, cancelled:hasCancels ? cancelled : null,
-    adl: appts ? revenue / appts : null, avt: sold ? revenue / sold : null,
-    closing: appts ? sold / appts : null};
+#sheet col.div-col { width: 66px; }
+#sheet col.label-col { width: 255px; }
+#sheet col.owner-col { width: 75px; }
+#sheet col.week-col { width: 74px; }
+#sheet col.goal-col { width: 88px; }
+#sheet th, #sheet td {
+  font-weight: 400; height: 21px; padding: 1px 3px; text-align: center; vertical-align: middle;
+  background: #fff; border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid #f2f2f3;
 }
-function stats(g, wi, kind='all') {
-  const list = rows(g,wi);
-  const value = sumRows(kind === 'all' ? list : list.filter(r => r.kind === kind));
-  if (kind === 'all' && g === 'plumbing' && W[wi].n === 48) value.cancelled = SOURCE.plumbing_w48_check.team.cancels;
-  return value;
+#sheet thead th {
+  position: sticky; top: 0; z-index: 4; background: #666; color: white; font-weight: 700;
+  height: 35px; padding: 2px 4px; border-color: #666; white-space: normal; line-height: 1.05;
 }
-function band(g, metric, num) {
-  const cuts = BANDS[g]?.[metric];
-  if (!cuts || !Number.isFinite(num)) return null;
-  return num >= cuts[0] ? 'A' : num >= cuts[1] ? 'B' : 'C';
+#sheet .div, #sheet .label, #sheet .owner { position: sticky; z-index: 2; }
+#sheet .div { left: 0; }
+#sheet .label { left: 66px; text-align: left; white-space: pre-wrap; }
+#sheet .owner { left: 321px; font-weight: 700; border-right-color: #9c9da3; }
+#sheet thead :is(.div,.label,.owner) { z-index: 6; }
+#sheet tbody .div { text-align: left; white-space: nowrap; text-overflow: clip; overflow: hidden; }
+#sheet .block-start { border-left: 1px solid #000; }
+#sheet .section > * { height: 21px; background: var(--navy); color: #fff; font-weight: 700; border-color: var(--navy); }
+#sheet tbody:first-of-type .section:first-child > * { height: 28px; }
+#sheet .section .label { white-space: normal; }
+#sheet .section .block-start { border-left-color: #000; }
+#sheet .bold-label .label, #sheet .bold-values .value, #sheet .total-row > *, #sheet .target { font-weight: bold; }
+#sheet .subrow .label { background: #fce5cd; font-style: italic; }
+#sheet .status { text-align: left; padding-left: 4px; }
+#sheet .goal-block.on-track { background: #6aa84f; border-color: #6aa84f; }
+#sheet .goal-block.on-track-light { background: #b6d7a8; border-color: #b6d7a8; }
+#sheet .goal-block.at-risk, #sheet .goal-block.off-track { background: #ffff00; border-color: #ffff00; }
+#sheet .approx { font-size: .76em; vertical-align: 2px; }
+.section-button { display: flex; gap: 5px; align-items: center; width: 100%; text-align: left; padding: 0; line-height: inherit; color: inherit; font: inherit; font-weight: bold; border: 0; background: transparent; }
+.section-button:focus-visible { outline-color: #fff; outline-offset: 0; }
+.chevron {
+  flex: none; width: 0; height: 0; margin-inline: 2px;
+  border-style: solid; border-width: 4px 0 4px 5px;
+  border-color: transparent transparent transparent currentColor;
 }
-const tableMetrics = [
-  ['appts','Appts'],['sold','Sold'],['fee_only','Fee-only jobs'],['revenue','Revenue'],['closing','Closing'],['adl','ADL'],['avt','AVT'],['days','Days'],['cancelled','Cancels']
-];
-function groupTable(g,wi) {
-  const list = rows(g,wi);
-  function row(label, kind, value, hideCancels) {
-    return '<tr data-kind="'+kind+'"><th scope="row">'+esc(label)+'</th>'+tableMetrics.map(([key]) =>
-      '<td data-metric="'+key+'">'+fmt(key, key === 'cancelled' && hideCancels ? null : value?.[key])+'</td>').join('')+'</tr>';
-  }
-  const people = list.filter(r => r.kind === 'tech').sort((a,b)=>a.tech.localeCompare(b.tech));
-  const other = (kind) => list.some(r => r.kind === kind) ? stats(g,wi,kind) : null;
-  return '<div class="scroll-table" tabindex="0" role="region" aria-label="Technician metrics, scroll for more columns"><table class="roster-table"><caption class="sr-only">'+esc(G[g])+' technician breakdown, W'+W[wi].n+'</caption><thead><tr><th scope="col">Technician / group</th>'+tableMetrics.map(([,title])=>'<th scope="col">'+title+'</th>').join('')+'</tr></thead><tbody>'+
-    people.map(r=>row(r.tech,'person',sumRows([r]),true)).join('')+
-    '</tbody><tfoot>'+row('Team (technicians)','tech',stats(g,wi,'tech'),false)+row('OOSA (out of area)','oosa',other('oosa'),true)+
-    (other('unassigned') ? row('Unassigned','unassigned',other('unassigned'),true) : '')+
-    row('All jobs','all',stats(g,wi),false)+'</tfoot></table></div>';
+.section-button[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+#sheet .week { font-variant-numeric: tabular-nums; }
+#sheet .delta {
+  display: table; margin: 0 auto; padding: 0 3px; border-radius: 2px;
+  font: 10px/1.15 Arial, sans-serif; white-space: nowrap;
 }
-function reconciliation(g,wi) {
-  if (g !== 'plumbing' || W[wi].n !== 48) return '';
-  const all = stats(g,wi);
-  const h = SOURCE.plumbing_w48_check.team;
-  const checks = [
-    ['appts','appts'],['sold','sold'],['closing','closing'],['revenue','revenue'],
-    ['adl','adl'],['avt','avg_ticket'],['days','tech_days']
-  ];
-  const same = checks.every(([key, ref]) => {
-    const scale = key === 'closing' ? 1000 : 100;
-    return Number.isFinite(all[key]) && Math.round(all[key]*scale) === Math.round(h[ref]*scale);
-  });
-  const splitMatches = h.cancels_reg + h.cancels_he === h.cancels;
-  const tech4 = sumRows(rows(g,wi).filter(r => r.kind === 'tech' && r.tech === 'Tech 4'));
-  const oosa = stats(g,wi,'oosa');
-  const feesMatch = all.fee_only === 2 && tech4.fee_only === 1 && oosa.fee_only === 1;
-  const pass = same && splitMatches && feesMatch;
-  return '<div class="crm-box" data-match="'+pass+'"><div class="crm-row"><strong>'+(pass ? 'Reconciles to CRM header ✓' : 'CRM header mismatch')+'</strong><span>Plumbing · W48 · All jobs</span></div>'+
-    '<p>'+fmt('appts',all.appts)+' appointments · '+fmt('sold',all.sold)+' sold · '+fmt('closing',all.closing)+' closing · '+fmt('revenue',all.revenue)+' revenue · '+
-    fmt('adl',all.adl,true)+' ADL · '+fmt('avt',all.avt,true)+' average ticket · '+fmt('days',all.days)+' tech-days</p>'+
-    '<p>'+fmt('fee_only',all.fee_only)+' fee-only jobs (Tech 4: '+fmt('fee_only',tech4.fee_only)+', OOSA: '+fmt('fee_only',oosa.fee_only)+')</p>'+
-    '<p>CRM header only · '+h.cancels+' cancels ('+h.cancels_reg+' Reg, '+h.cancels_he+' HE) · '+h.potentials+' potentials</p></div>';
+#sheet .up-good { color: #195d38; background: #e0eee2; }
+#sheet .down-bad { color: #922e29; background: #f7e4e0; }
+#sheet .neutral { color: #515660; background: #ebedf0; }
+body[data-density="compact"] #sheet { font-size: 11px; line-height: 1.12; }
+body[data-density="compact"] #sheet tbody :is(td,th) { height: 16px; padding-block: 0; }
+body[data-density="compact"] #sheet thead th { height: 29px; }
+[hidden] { display: none !important; }
+#reconciliation { color: #244b34; font-size: 12px; line-height: 1.5; margin: 9px var(--pad) 0; }
+#reconciliation:empty { display: none; }
+.notes {
+  margin: 20px var(--pad) 12px; padding-top: 14px; border-top: 1px solid #d7d8de;
+  display: grid; grid-template-columns: minmax(260px,1.5fr) minmax(180px,.85fr) minmax(230px,1fr);
+  gap: 12px 35px; font-size: 12px; line-height: 1.45; color: #4a4c56;
 }
-function setWeek(wi) {
-  if (!Number.isInteger(wi) || wi < 0 || wi >= W.length) return;
-  S.wi=wi;
-  refresh();
+.notes h2 { font-size: 13px; color: #242632; margin: 0 0 7px; }
+.notes p, .notes dl, .notes ul { margin: 0; }
+.notes p + p { margin-top: 6px; }
+.definitions div { margin: 0 0 2px; }
+.definitions dt, .definitions dd { display: inline; margin: 0; }
+.definitions dt { font-weight: 700; margin-right: 6px; }
+.notes .fee-note { margin-top: 7px; }
+.minimums { padding: 0; list-style: none; }
+.minimums li { margin-bottom: 3px; }
+.minimums b { margin-right: 4px; }
+.access { grid-column: 1 / -1; display: flex; gap: 6px 20px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid #e5e5e8; padding: 9px 0 2px; }
+.gallery { max-width: 840px; margin: 44px auto 36px; padding-inline: var(--pad); }
+.gallery h1 { font-size: 30px; }
+.gallery p { font-size: 15px; color: #4a4c56; margin: 9px 0 24px; }
+.cards { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px;
+  border: 1px solid #d9dae1; border-left: 4px solid var(--navy); border-radius: 2px;
+  color: var(--navy); text-decoration: none;
 }
-function setGroup(key) {
-  if (!(key in G || (key === 'all' && document.body.dataset.page === 'dashboard'))) return;
-  S.group=key;
-  refresh();
+.card:hover { background: #f5f5f8; }
+.card small { display: block; font-size: 13px; line-height: 1.45; color: #535663; margin-top: 4px; }
+@media (max-width: 760px) {
+  :root { --pad: 8px; }
+  .notes { grid-template-columns: 1fr; gap: 15px; }
+  .intro { gap: 5px 12px; padding-block: 8px; }
+  h1 { font-size: 18px; }
+  .toolbar { gap: 6px 10px; }
 }
-function refresh() {
-  document.querySelectorAll('[data-group]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.group===S.group)));
-  document.getElementById('week').value=String(S.wi);
-  const prev=document.getElementById('week-prev'), next=document.getElementById('week-next');
-  if(prev) prev.disabled=S.wi===0;
-  if(next) next.disabled=S.wi===W.length-1;
-  renderView();
-  document.getElementById('reconciliation').innerHTML=reconciliation(S.group,S.wi);
-  document.getElementById('scope-status').textContent=(G[S.group] || 'All departments')+', week '+W[S.wi].n+', '+dateRange(S.wi);
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { width: 100%; margin: 0; }
+  .toolbar, .intro a, .legend { display: none !important; }
+  .banner { font-size: 7pt; padding: 2pt 3pt; }
+  .intro { padding: 4pt 0; }
+  .intro h1 { font-size: 12pt; }
+  .sheet-viewport { margin: 0 !important; border: 0; width: 100% !important; max-height: none !important; overflow: visible !important; }
+  #sheet { width: 100%; font-size: 7.3pt !important; line-height: 1.1; }
+  #sheet col.div-col { width: 4.4898%; }
+  #sheet col.label-col { width: 17.3469%; }
+  #sheet col.owner-col { width: 5.1020%; }
+  #sheet col.week-col { width: 5.0340%; }
+  #sheet col.goal-col { width: 5.9864%; }
+  #sheet :is(th,td) { position: static !important; padding: 0 1.2pt; }
+  #sheet tbody :is(th,td) { height: 10.1pt !important; }
+  #sheet thead { display: table-header-group; }
+  #sheet thead th { height: 19pt !important; }
+  #sheet tr { break-inside: avoid; }
+  #sheet .section { break-after: avoid; }
+  #reconciliation { margin: 5pt 0 0; font-size: 8pt; }
+  .notes { margin: 7pt 0 0; padding-top: 5pt; grid-template-columns: 1.45fr .9fr 1fr; font-size: 7.2pt; gap: 5pt 14pt; }
+  .notes section { break-inside: avoid; }
+  .notes h2 { font-size: 8pt; margin-bottom: 2pt; }
+  .access { padding-top: 3pt; }
 }
-function initView() {
-  const week = document.getElementById('week');
-  if (!week) {
-    document.getElementById('reconciliation').innerHTML = reconciliation('plumbing', W.findIndex(w => w.n === 48));
-    return;
-  }
-  week.innerHTML = W.map((w,i)=>'<option value="'+i+'">W'+w.n+' · '+dateRange(i)+'</option>').join('');
-  week.addEventListener('change',()=>setWeek(Number(week.value)));
-  document.querySelectorAll('.dept-chips [data-group]').forEach(el=>el.addEventListener('click',()=>setGroup(el.dataset.group)));
-  document.getElementById('week-prev')?.addEventListener('click',()=>setWeek(S.wi-1));
-  document.getElementById('week-next')?.addEventListener('click',()=>setWeek(S.wi+1));
-  refresh();
-}
-function initTheme() {
-  const mq=window.matchMedia('(prefers-color-scheme: dark)');
-  const button=document.getElementById('theme-toggle');
-  let override=null;
-  function apply() {
-    const dark=override ?? mq.matches;
-    document.documentElement.dataset.theme=dark?'dark':'light';
-    button.setAttribute('aria-pressed',String(dark));
-  }
-  button.addEventListener('click',()=>{override=document.documentElement.dataset.theme!=='dark'; apply();});
-  mq.addEventListener('change', apply);
-  apply();
-}
-
-
-initTheme();initView();
-</script></body></html>
+</style></head><body data-variant="0" data-density="comfortable">
+<aside class="banner">Design preview. Sample data: Plumbing W48 matches a read-only Apollo CRM pull; other weeks and departments are derived from Tower&#x27;s read-only CRM cache (revenue incl. fee-only jobs; sold at current minimums). Technician and owner names anonymized. Illustrative, not an official report.</aside><main class="gallery"><h1>Weekly 2026 scorecard previews</h1><p>Layout mirrors the 'Weekly 2026' tab of PL Scorecard 2025-2026.</p><ul class="cards"><li><a class="card" href="1-grid.html"><span><b>1 · Exact replica</b><small>Plumbing with the header and first three columns frozen, as in the sheet.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="2-dashboard.html"><span><b>2 · Replica + department switcher + sticky headers</b><small>Switch departments and hide empty rows while the sheet scrolls with the page.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="3-leaderboard.html"><span><b>3 · Replica + collapsible per-tech sections</b><small>Open the technician detail you need, or expand every section at once.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="4-trends.html"><span><b>4 · Replica + targets and change vs prior week</b><small>Read week-over-week changes beside each value and compare ratios with their targets.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="5-compact.html"><span><b>5 · Replica, compact + print view</b><small>Switch row density or print the current department in landscape.</small></span><span aria-hidden="true">→</span></a></li></ul></main><footer class="notes">
+    <section><h2>Metric definitions</h2>
+    <dl class="definitions">
+    <div><dt>Appointments</dt><dd>Non-cancelled jobs.</dd></div>
+    <div><dt>Revenue/Gross</dt><dd>Sale on all non-cancelled jobs, including fee-only jobs. Equals CRM Invoiced.</dd></div>
+    <div><dt>Sold</dt><dd>Jobs with a sale at or above the department’s current minimum.</dd></div>
+    <div><dt>ADL</dt><dd>Revenue ÷ appointments.</dd></div>
+    <div><dt>AVT</dt><dd>Revenue ÷ sold.</dd></div>
+    <div><dt>Closing Ratio</dt><dd>Sold ÷ appointments.</dd></div>
+    <div><dt>Cash Collected</dt><dd>Collected amount on non-cancelled jobs.</dd></div>
+    <div><dt>Cancelation amount</dt><dd><small>~</small> approximate: Tower count of cancelled jobs. Plumbing Week 48 uses the CRM header.</dd></div>
+    <div><dt>Days worked</dt><dd>Days with ≥1 job. Totals sum tech-days.</dd></div>
+    </dl><p class="fee-note">Fee-only jobs: sale &gt; $0 but below the department's current minimum; counted in appointments and revenue, not in sold.</p></section>
+    <section><h2>Sold minimums</h2><ul class="minimums"><li><b>Plumbing</b> Reg $150, HE $150</li><li><b>Air Duct Cleaning</b> Res $130, Dryer $129, Com $130</li><li><b>Appliance Repair – Low End</b> $155</li><li><b>Appliance Repair – High End</b> $130</li><li><b>HVAC</b> $150</li><li><b>Electrical</b> $130</li></ul></section>
+    <section><h2>Monthly targets</h2><p>Plumbing uses the Monthly Target from the reference tab, Sep, in both month blocks. Other departments use Tower benchmark A for ADL and Closing Ratio where available.</p>
+    <p>Month blocks group weeks by their Monday. October covers Week 44 and November covers Weeks 45–48. Goal percentages use the weeks shown against the full monthly target.</p></section>
+    <div class="access"><span>Department leads/managers see their own departments; admins see all</span><span>Build: sheet replica (Dec 5, 2026)</span></div>
+    </footer></body></html>
