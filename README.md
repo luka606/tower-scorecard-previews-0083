@@ -1,1 +1,1 @@
-Tower Scorecard design previews (OB-PL-0083): replicas of the reference sheet layout, anonymized sample data only. Not an official report; not production.
+Tower Scorecard previews (OB-PL-0083) — v4 weekly scorecards with anonymized sample data and the previous five designs in v3/.

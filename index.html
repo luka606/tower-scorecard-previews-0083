@@ -1,192 +1,177 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
-<title>Weekly 2026 scorecard previews</title><style>* { box-sizing: border-box; }
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>Weekly 2026 · Scorecard previews</title><style>* { box-sizing: border-box; }
 :root {
   color-scheme: light;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #16191f;
-  background: white;
-  --navy: #232652;
-  --rule: #eaebec;
-  --pad: 18px;
-  --sheet-width: 1470px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: #202b3c;
+  background: #f7f8f9;
+  --gutter: clamp(14px, 1.45vw, 28px);
+  --chrome-navy: #242f4d;
+  --chrome-muted: #505e6a;
+  --chrome-rule: #d5dbdf;
 }
-body { margin: 0; }
+body { margin: 0; font-size: 14px; line-height: 1.45; }
 button, select, input { font: inherit; }
-button, select { background: #fff; color: #242632; border: 1px solid #bcc0c6; border-radius: 4px; }
-button, select, .check { cursor: pointer; }
-button { padding: 5px 10px; }
-button:hover, select:hover { border-color: #626979; }
-:focus-visible { outline: 2px solid #3267b2; outline-offset: 1px; }
-.banner { font-size: 12px; line-height: 1.5; color: #454753; background: #f4f4f6; padding: 8px var(--pad); border-bottom: 1px solid #dedfe3; }
-.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 15px var(--pad) 12px; }
-.intro a { font-size: 12px; color: #41466d; text-underline-offset: 3px; }
-h1 { color: #20223c; font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.45px; }
-.toolbar { font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 6px var(--pad) 10px; background: white; }
-.department, .check, .density, .buttons, .segmented { display: inline-flex; align-items: center; gap: 6px; }
-.department select { padding: 4px 22px 4px 7px; max-width: 100%; }
-.check input { accent-color: var(--navy); }
-.density { gap: 8px; }
-.segmented { gap: 0; }
-.segmented button { border-radius: 0 4px 4px 0; }
-.segmented button:first-child { border-radius: 4px 0 0 4px; }
-.segmented button + button { margin-left: -1px; }
-.segmented button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; z-index: 1; }
-.legend { font-size: 12px; line-height: 1.55; display: flex; flex-wrap: wrap; gap: 3px 20px; padding: 0 var(--pad) 9px; color: #434550; }
-.legend b { color: #242632; margin-right: 4px; }
-.swatch { display: inline-block; width: 10px; height: 10px; margin: 0 1px 0 5px; border: 1px solid #9998; }
-.swatch.good, #sheet .week-good { background: #e1efdf; }
-.swatch.warn, #sheet .week-warn { background: #fff0cd; }
-.swatch.bad, #sheet .week-bad { background: #f8dedc; }
-
-.sheet-viewport {
-  overflow: auto; margin-inline: var(--pad); border: 1px solid #d0d1d5;
-  max-height: calc(100vh - 164px); max-height: max(48vh, calc(100dvh - 164px));
-  scrollbar-color: #a9abb7 #f4f4f6;
-}
-body[data-variant="1"] .sheet-viewport { max-height: max(52vh, calc(100dvh - 106px)); }
-body[data-variant="4"] .sheet-viewport { max-height: max(47vh, calc(100dvh - 188px)); }
-body[data-variant="2"] { min-width: var(--sheet-width); }
-body[data-variant="2"] :is(.banner,.intro,.toolbar) { max-width: 100vw; }
-body[data-variant="2"] .notes { max-width: calc(100vw - 2 * var(--pad)); }
-body[data-variant="2"] .toolbar { position: sticky; top: 0; left: 0; z-index: 9; border-bottom: 1px solid #dcdee3; padding-block: 8px; }
-body[data-variant="2"] .sheet-viewport { overflow: visible; margin-inline: 0; max-height: none; border: 0; width: var(--sheet-width); }
-body[data-variant="2"] #sheet thead th { top: var(--toolbar-height, 44px); }
-#sheet {
-  width: var(--sheet-width); table-layout: fixed; border-collapse: separate; border-spacing: 0;
-  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.16; color: #000;
-}
-#sheet col.div-col { width: 66px; }
-#sheet col.label-col { width: 255px; }
-#sheet col.owner-col { width: 75px; }
-#sheet col.week-col { width: 74px; }
-#sheet col.goal-col { width: 88px; }
-#sheet th, #sheet td {
-  font-weight: 400; height: 21px; padding: 1px 3px; text-align: center; vertical-align: middle;
-  background: #fff; border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid #f2f2f3;
-}
-#sheet thead th {
-  position: sticky; top: 0; z-index: 4; background: #666; color: white; font-weight: 700;
-  height: 35px; padding: 2px 4px; border-color: #666; white-space: normal; line-height: 1.05;
-}
-#sheet .div, #sheet .label, #sheet .owner { position: sticky; z-index: 2; }
-#sheet .div { left: 0; }
-#sheet .label { left: 66px; text-align: left; white-space: pre-wrap; }
-#sheet .owner { left: 321px; font-weight: 700; border-right-color: #9c9da3; }
-#sheet thead :is(.div,.label,.owner) { z-index: 6; }
-#sheet tbody .div { text-align: left; white-space: nowrap; text-overflow: clip; overflow: hidden; }
-#sheet .block-start { border-left: 1px solid #000; }
-#sheet .section > * { height: 21px; background: var(--navy); color: #fff; font-weight: 700; border-color: var(--navy); }
-#sheet tbody:first-of-type .section:first-child > * { height: 28px; }
-#sheet .section .label { white-space: normal; }
-#sheet .section .block-start { border-left-color: #000; }
-#sheet .bold-label .label, #sheet .bold-values .value, #sheet .total-row > *, #sheet .target { font-weight: bold; }
-#sheet .subrow .label { background: #fce5cd; font-style: italic; }
-#sheet .status { text-align: left; padding-left: 4px; }
-#sheet .goal-block.on-track { background: #6aa84f; border-color: #6aa84f; }
-#sheet .goal-block.on-track-light { background: #b6d7a8; border-color: #b6d7a8; }
-#sheet .goal-block.at-risk, #sheet .goal-block.off-track { background: #ffff00; border-color: #ffff00; }
-#sheet .approx { font-size: .76em; vertical-align: 2px; }
-.section-button { display: flex; gap: 5px; align-items: center; width: 100%; text-align: left; padding: 0; line-height: inherit; color: inherit; font: inherit; font-weight: bold; border: 0; background: transparent; }
-.section-button:focus-visible { outline-color: #fff; outline-offset: 0; }
-.chevron {
-  flex: none; width: 0; height: 0; margin-inline: 2px;
-  border-style: solid; border-width: 4px 0 4px 5px;
-  border-color: transparent transparent transparent currentColor;
-}
-.section-button[aria-expanded="true"] .chevron { transform: rotate(90deg); }
-#sheet .week { font-variant-numeric: tabular-nums; }
-#sheet .delta {
-  display: table; margin: 0 auto; padding: 0 3px; border-radius: 2px;
-  font: 10px/1.15 Arial, sans-serif; white-space: nowrap;
-}
-#sheet .up-good { color: #195d38; background: #e0eee2; }
-#sheet .down-bad { color: #922e29; background: #f7e4e0; }
-#sheet .neutral { color: #515660; background: #ebedf0; }
-body[data-density="compact"] #sheet { font-size: 11px; line-height: 1.12; }
-body[data-density="compact"] #sheet tbody :is(td,th) { height: 16px; padding-block: 0; }
-body[data-density="compact"] #sheet thead th { height: 29px; }
+select, button, summary, input[type="checkbox"] { cursor: pointer; }
+a { color: var(--chrome-navy); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #226e9b; outline-offset: 2px; }
 [hidden] { display: none !important; }
-#reconciliation { color: #244b34; font-size: 12px; line-height: 1.5; margin: 9px var(--pad) 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.masthead { background: #fff; border-bottom: 1px solid var(--chrome-rule); }
+.mast-inner, .mast-left, .mast-right, .wordmark, .sample-label, .gallery-link { display: flex; align-items: center; }
+.mast-inner { height: 46px; max-width: 1880px; margin: auto; padding-inline: var(--gutter); justify-content: space-between; }
+.mast-left, .mast-right { gap: 15px; font-size: 12px; color: var(--chrome-muted); font-weight: 550; }
+.mast-divider { height: 15px; border-left: 1px solid #c5cdd1; }
+.wordmark { gap: 7px; font-size: 18px; font-weight: 750; letter-spacing: -.85px; color: #242f4d; }
+.brand-mark { display: grid; grid-template-columns: repeat(3, 3px); align-items: end; justify-content: center; gap: 2px; padding-block: 5px; width: 25px; height: 25px; border-radius: 5px; background: var(--chrome-navy); }
+.brand-mark i { height: 7px; background: #c5dbd2; }
+.brand-mark i:nth-child(2) { height: 11px; }
+.brand-mark i:nth-child(3) { height: 15px; background: white; }
+.gallery-link { gap: 5px; font-weight: 600; text-decoration: none; }
+.gallery-link:hover { text-decoration: underline; }
+.sample-label { font-size: 11px; gap: 7px; padding: 2px 8px; border: 1px solid #d7dfe0; border-radius: 20px; color: #475863; }
+.sample-label i { width: 5px; height: 5px; border-radius: 50%; background: #748f84; }
+.workbook { max-width: 1880px; margin: auto; padding-inline: var(--gutter); }
+.sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0 17px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.context { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: #52606d; }
+.context span { color: #5c6870; font-weight: 400; }
+h1 { color: #202a3d; font-size: clamp(27px, 2.3vw, 38px); line-height: 1.14; font-weight: 680; letter-spacing: -.04em; }
+.sheet-heading h1 { margin-top: 3px; }
+.dept-picker { display: flex; align-items: center; gap: 10px; color: var(--chrome-muted); font-size: 12px; font-weight: 600; }
+.dept-picker select, .jump-control select {
+  appearance: none; border: 1px solid #bbc6cd; border-radius: 5px; color: #24344a;
+  background-color: #fff; padding: 7px 28px 7px 11px; font-size: 13px; font-weight: 560;
+  background-image: linear-gradient(45deg, transparent 48%, #53616b 50%, #53616b 69%, transparent 72%),
+     linear-gradient(-45deg, transparent 48%, #53616b 50%, #53616b 69%, transparent 72%);
+  background-position: right 14px center, right 10px center; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.dept-picker select:hover, .jump-control select:hover { border-color: #798997; }
+.week-pulse {
+  display: flex; align-items: center; min-height: 69px; border-radius: 7px;
+  border: 1px solid #d4ddd9; background: #edf3ef; overflow: hidden;
+}
+.pulse-period { min-width: 118px; padding: 4px 16px; display: flex; flex-direction: column; gap: 1px; }
+.pulse-period strong { font-size: 15px; letter-spacing: -.3px; color: #284c3f; }
+.pulse-period span { font-size: 11px; color: #4e625a; font-variant-numeric: tabular-nums; }
+.week-pulse dl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); flex: 1; }
+.pulse-metric { border-left: 1px solid #c8d6cd; padding: 0 clamp(12px,1.5vw,25px); min-width: 0; }
+.pulse-metric dt { font-size: 11.5px; color: #485d52; font-weight: 565; line-height: 1.35; }
+.pulse-metric dd { color: #20382d; font-size: clamp(18px,1.48vw,24px); line-height: 1.3; letter-spacing: -.55px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#reconcile-link {
+  color: #245442; display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 600; text-decoration: none; margin-inline: 12px 16px;
+  padding: 5px 0; text-align: left; line-height: 1.3;
+}
+#reconcile-link:hover { text-decoration: underline; }
+#reconcile-link::before { content: ""; display: block; border: 1px solid #698a74; width: 5px; height: 5px; border-radius: 100%; background: #51775c; }
+#reconcile-link[data-ok="false"] { color: #792c2c; }
+.sheet-panel { margin-top: 15px; background: #fff; border: 1px solid #cfd7dc; border-radius: 7px; overflow: clip; }
+.table-tools, .table-actions, .hide-control { display: flex; align-items: center; }
+.table-tools { justify-content: space-between; gap: 14px; min-height: 46px; padding: 6px 13px; }
+.table-tools h2 { font-size: 15px; line-height: 1.3; font-weight: 675; letter-spacing: -.25px; }
+.table-actions { gap: 15px; }
+.hide-control { cursor: pointer; gap: 7px; font-size: 12px; font-weight: 520; color: #465665; }
+.hide-control input { margin: 0; width: 14px; height: 14px; accent-color: #334d52; }
+.jump-control select { padding: 4px 27px 4px 9px; font-size: 12px; max-width: 155px; }
+.table-key, .status-key, .reading-notes { display: flex; align-items: center; flex-wrap: wrap; }
+.table-key { justify-content: space-between; gap: 7px 20px; padding: 8px 13px; border-top: 1px solid #d5dce1; }
+.status-key { gap: 5px; }
+.key-label { color: #52606d; font-size: 11.5px; font-weight: 600; margin-right: 3px; }
+.target-key, .reading-notes, .build-line { color: #4e5d69; font-size: 11.5px; line-height: 1.5; }
+.reading-notes { border-top: 1px solid #e9ecee; gap: 2px 16px; background: #fafbfb; padding: 7px 13px; }
+.reading-notes b { color: #384855; font-weight: 650; }
+#reconciliation { margin: 10px 0; color: #31513c; font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+#reconciliation[data-reconciles="false"] { color: #7c302f; }
 #reconciliation:empty { display: none; }
-.notes {
-  margin: 20px var(--pad) 12px; padding-top: 14px; border-top: 1px solid #d7d8de;
-  display: grid; grid-template-columns: minmax(260px,1.5fr) minmax(180px,.85fr) minmax(230px,1fr);
-  gap: 12px 35px; font-size: 12px; line-height: 1.45; color: #4a4c56;
+.guide { background: #fff; border: 1px solid var(--chrome-rule); border-radius: 6px; margin-top: 13px; }
+.guide summary { padding: 8px 12px; font-size: 12px; color: #34475a; font-weight: 650; }
+.guide-body { padding: 5px 12px 12px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 26px; color: var(--chrome-muted); font-size: 12px; line-height: 1.55; }
+.guide h3 { font-size: 13px; color: #243445; margin: 2px 0 5px; }
+.guide p + p { margin-top: 6px; }
+.minimums { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+.minimums dt { font-weight: 550; }
+.source-note { grid-column: 1/-1; }
+.build-line { display: flex; justify-content: space-between; gap: 5px 15px; flex-wrap: wrap; padding: 12px 0 15px; font-size: 11px; }
+.gallery { max-width: 1010px; margin: auto; padding: clamp(34px,6vh,75px) max(20px,2vw) 22px; }
+.gallery h1 { font-size: clamp(35px,4vw,57px); font-weight: 655; margin-top: 7px; }
+.gallery-intro { font-size: 16px; color: var(--chrome-muted); margin-top: 8px; }
+.current { margin: 30px 0 24px; }
+.current h2, .archive h2 { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 640; }
+.current h2 > span, .archive h2 > span { color: #39604a; background: #e1ece2; padding: 1px 7px; border-radius: 4px; font-size: 11px; letter-spacing: .03em; }
+.archive h2 > span { color: #52616c; background: #e9edef; }
+.preview-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; margin-top: 11px; }
+.preview-card { overflow: hidden; border-radius: 9px; border: 1px solid #cbd6d6; background: #fff; color: #263549; text-decoration: none; }
+.preview-card:hover { border-color: #698879; box-shadow: 0 2px 8px #2b3d4a12; }
+.mini-sheet { background: #e5e9ee; padding: 19px 24px 15px; }
+.mini-sheet.multi { background: #deebe4; }
+.mini-head, .mini-band, .mini-line { display: grid; grid-template-columns: 1.6fr .8fr .8fr; align-items: center; padding: 4px 10px; }
+.mini-head { display: flex; justify-content: space-between; background: #fff; border-radius: 5px 5px 0 0; padding: 7px 10px; font-size: 11px; color: #405163; }
+.mini-head span { background: #f0f3f1; border-radius: 3px; padding: 1px 5px; color: #3e5448; font-size: 9px; }
+.mini-line { color: #3b4859; background: #fff; border-bottom: 1px solid #e8ebed; font-size: 10px; font-variant-numeric: tabular-nums; }
+.mini-line > :not(:first-child) { text-align: right; }
+.mini-columns { color: white; background: #454c55; font-size: 9px; font-weight: 650; }
+.mini-band { display: block; background: var(--chrome-navy); color: white; font-size: 9px; font-weight: 650; }
+.mini-line:last-child { border-radius: 0 0 4px 4px; }
+.card-text { position: relative; padding: 17px 37px 19px 17px; }
+.card-text h3 { font-size: 21px; letter-spacing: -.6px; font-weight: 650; }
+.card-text p, .archive p { font-size: 13px; color: var(--chrome-muted); line-height: 1.5; margin-top: 3px; }
+.card-arrow { position: absolute; right: 15px; top: 19px; font-size: 19px; }
+.archive { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 17px 0; border-block: 1px solid var(--chrome-rule); }
+.archive a { flex-shrink: 0; font-size: 13px; font-weight: 600; }
+.archive a span { margin-left: 3px; }
+@media (max-width: 960px) {
+  .week-pulse { flex-wrap: wrap; }
+  #reconcile-link { margin: 0 13px 4px auto; font-size: 11px; }
+  .pulse-period { min-width: 95px; }
+  .pulse-metric { padding-inline: 10px; }
+  .week-pulse dl { min-width: 0; padding-block: 6px; }
 }
-.notes h2 { font-size: 13px; color: #242632; margin: 0 0 7px; }
-.notes p, .notes dl, .notes ul { margin: 0; }
-.notes p + p { margin-top: 6px; }
-.definitions div { margin: 0 0 2px; }
-.definitions dt, .definitions dd { display: inline; margin: 0; }
-.definitions dt { font-weight: 700; margin-right: 6px; }
-.notes .fee-note { margin-top: 7px; }
-.minimums { padding: 0; list-style: none; }
-.minimums li { margin-bottom: 3px; }
-.minimums b { margin-right: 4px; }
-.access { grid-column: 1 / -1; display: flex; gap: 6px 20px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid #e5e5e8; padding: 9px 0 2px; }
-.gallery { max-width: 840px; margin: 44px auto 36px; padding-inline: var(--pad); }
-.gallery h1 { font-size: 30px; }
-.gallery p { font-size: 15px; color: #4a4c56; margin: 9px 0 24px; }
-.cards { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
-.card {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px;
-  border: 1px solid #d9dae1; border-left: 4px solid var(--navy); border-radius: 2px;
-  color: var(--navy); text-decoration: none;
+@media (max-width: 680px) {
+  .mast-right, .mast-left { gap: 7px; }
+  .mast-inner { height: 41px; }
+  .mast-right .sample-label { font-size: 10px; }
+  .sheet-heading { flex-wrap: wrap; align-items: start; padding: 14px 0 11px; gap: 8px; }
+  .dept-picker select { max-width: calc(100vw - 122px); }
+  .week-pulse { display: grid; grid-template-columns: 1fr; }
+  .pulse-period { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 6px 10px 0; }
+  .week-pulse dl { grid-template-columns: repeat(5,minmax(0,1fr)); width: 100%; }
+  .pulse-metric { padding-inline: 5px; }
+  .pulse-metric:first-child { border-left: 0; padding-left: 9px; }
+  .pulse-metric dd { font-size: 14px; }
+  .pulse-metric dt { font-size: 9px; }
+  .table-tools, .table-actions { flex-wrap: wrap; gap: 5px 10px; }
+  .table-tools { padding: 7px 9px; }
+  .guide-body, .preview-grid { grid-template-columns: 1fr; }
+  .archive { flex-wrap: wrap; }
 }
-.card:hover { background: #f5f5f8; }
-.card small { display: block; font-size: 13px; line-height: 1.45; color: #535663; margin-top: 4px; }
-@media (max-width: 760px) {
-  :root { --pad: 8px; }
-  .notes { grid-template-columns: 1fr; gap: 15px; }
-  .intro { gap: 5px 12px; padding-block: 8px; }
-  h1 { font-size: 18px; }
-  .toolbar { gap: 6px 10px; }
-}
-@page { size: A4 landscape; margin: 8mm; }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  html, body { width: 100%; margin: 0; }
-  .toolbar, .intro a, .legend { display: none !important; }
-  .banner { font-size: 7pt; padding: 2pt 3pt; }
-  .intro { padding: 4pt 0; }
-  .intro h1 { font-size: 12pt; }
-  .sheet-viewport { margin: 0 !important; border: 0; width: 100% !important; max-height: none !important; overflow: visible !important; }
-  #sheet { width: 100%; font-size: 7.3pt !important; line-height: 1.1; }
-  #sheet col.div-col { width: 4.4898%; }
-  #sheet col.label-col { width: 17.3469%; }
-  #sheet col.owner-col { width: 5.1020%; }
-  #sheet col.week-col { width: 5.0340%; }
-  #sheet col.goal-col { width: 5.9864%; }
-  #sheet :is(th,td) { position: static !important; padding: 0 1.2pt; }
-  #sheet tbody :is(th,td) { height: 10.1pt !important; }
-  #sheet thead { display: table-header-group; }
-  #sheet thead th { height: 19pt !important; }
-  #sheet tr { break-inside: avoid; }
-  #sheet .section { break-after: avoid; }
-  #reconciliation { margin: 5pt 0 0; font-size: 8pt; }
-  .notes { margin: 7pt 0 0; padding-top: 5pt; grid-template-columns: 1.45fr .9fr 1fr; font-size: 7.2pt; gap: 5pt 14pt; }
-  .notes section { break-inside: avoid; }
-  .notes h2 { font-size: 8pt; margin-bottom: 2pt; }
-  .access { padding-top: 3pt; }
+  body { background: white; }
+  .masthead, .dept-picker, .table-tools, #reconcile-link, .guide, .build-line { display: none !important; }
+  .workbook { padding: 0; }
+  .sheet-heading { padding: 0 0 4px; }
+  .sheet-heading h1 { font-size: 19px; }
+  .week-pulse { min-height: 45px; }
+  .sheet-panel { border: 0; overflow: visible; }
 }
-</style></head><body data-variant="0" data-density="comfortable">
-<aside class="banner">Design preview. Sample data: Plumbing W48 matches a read-only Apollo CRM pull; other weeks and departments are derived from Tower&#x27;s read-only CRM cache (revenue incl. fee-only jobs; sold at current minimums). Technician and owner names anonymized. Illustrative, not an official report.</aside><main class="gallery"><h1>Weekly 2026 scorecard previews</h1><p>Layout mirrors the 'Weekly 2026' tab of PL Scorecard 2025-2026.</p><ul class="cards"><li><a class="card" href="1-grid.html"><span><b>1 · Exact replica</b><small>Plumbing with the header and first three columns frozen, as in the sheet.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="2-dashboard.html"><span><b>2 · Replica + department switcher + sticky headers</b><small>Switch departments and hide empty rows while the sheet scrolls with the page.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="3-leaderboard.html"><span><b>3 · Replica + collapsible per-tech sections</b><small>Open the technician detail you need, or expand every section at once.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="4-trends.html"><span><b>4 · Replica + targets and change vs prior week</b><small>Read week-over-week changes beside each value and compare ratios with their targets.</small></span><span aria-hidden="true">→</span></a></li><li><a class="card" href="5-compact.html"><span><b>5 · Replica, compact + print view</b><small>Switch row density or print the current department in landscape.</small></span><span aria-hidden="true">→</span></a></li></ul></main><footer class="notes">
-    <section><h2>Metric definitions</h2>
-    <dl class="definitions">
-    <div><dt>Appointments</dt><dd>Non-cancelled jobs.</dd></div>
-    <div><dt>Revenue/Gross</dt><dd>Sale on all non-cancelled jobs, including fee-only jobs. Equals CRM Invoiced.</dd></div>
-    <div><dt>Sold</dt><dd>Jobs with a sale at or above the department’s current minimum.</dd></div>
-    <div><dt>ADL</dt><dd>Revenue ÷ appointments.</dd></div>
-    <div><dt>AVT</dt><dd>Revenue ÷ sold.</dd></div>
-    <div><dt>Closing Ratio</dt><dd>Sold ÷ appointments.</dd></div>
-    <div><dt>Cash Collected</dt><dd>Collected amount on non-cancelled jobs.</dd></div>
-    <div><dt>Cancelation amount</dt><dd><small>~</small> approximate: Tower count of cancelled jobs. Plumbing Week 48 uses the CRM header.</dd></div>
-    <div><dt>Days worked</dt><dd>Days with ≥1 job. Totals sum tech-days.</dd></div>
-    </dl><p class="fee-note">Fee-only jobs: sale &gt; $0 but below the department's current minimum; counted in appointments and revenue, not in sold.</p></section>
-    <section><h2>Sold minimums</h2><ul class="minimums"><li><b>Plumbing</b> Reg $150, HE $150</li><li><b>Air Duct Cleaning</b> Res $130, Dryer $129, Com $130</li><li><b>Appliance Repair – Low End</b> $155</li><li><b>Appliance Repair – High End</b> $130</li><li><b>HVAC</b> $150</li><li><b>Electrical</b> $130</li></ul></section>
-    <section><h2>Monthly targets</h2><p>Plumbing uses the Monthly Target from the reference tab, Sep, in both month blocks. Other departments use Tower benchmark A for ADL and Closing Ratio where available.</p>
-    <p>Month blocks group weeks by their Monday. October covers Week 44 and November covers Weeks 45–48. Goal percentages use the weeks shown against the full monthly target.</p></section>
-    <div class="access"><span>Department leads/managers see their own departments; admins see all</span><span>Build: sheet replica (Dec 5, 2026)</span></div>
-    </footer></body></html>
+</style></head><body data-variant="0">
+<header class="masthead"><div class="mast-inner">
+      <div class="mast-left"><span class="wordmark"><i class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></i>Tower</span><span class="mast-divider" aria-hidden="true"></span><span>Operations</span></div>
+      <div class="mast-right"><span class="sample-label"><i aria-hidden="true"></i>Design preview</span></div>
+    </div></header><main class="gallery"><p class="context">Tower scorecards <span aria-hidden="true">/</span> Weekly 2026</p>
+       <h1>Scorecard previews</h1><p class="gallery-intro">Two views of the Weekly 2026 sheet, with sample data for Weeks 44–48.</p>
+       <section class="current"><h2>Improved previews <span>v4</span></h2><div class="preview-grid"><a class="preview-card" href="2-dashboard.html"><div class="mini-sheet multi" aria-hidden="true"><div class="mini-head"><b>Weekly 2026</b><span>Department&nbsp; / &nbsp;Plumbing ▾</span></div>
+      <div class="mini-line mini-columns"><span>Metric</span><span>Week 47</span><span>Week 48</span></div>
+      <div class="mini-band">Div 4 &nbsp; SALES</div><div class="mini-line"><span>Closing Ratio</span><span>50%</span><span>85%</span></div>
+      <div class="mini-line"><span>Sold Jobs</span><span>9</span><span>17</span></div></div>
+      <div class="card-text"><h3>Department scorecard</h3><p>Switch between all six departments in one weekly sheet.</p><span class="card-arrow" aria-hidden="true">→</span></div></a><a class="preview-card" href="1-grid.html"><div class="mini-sheet" aria-hidden="true"><div class="mini-head"><b>Weekly 2026</b><span>Plumbing</span></div>
+      <div class="mini-line mini-columns"><span>Metric</span><span>Week 47</span><span>Week 48</span></div>
+      <div class="mini-band">Div 4 &nbsp; SALES</div><div class="mini-line"><span>Closing Ratio</span><span>50%</span><span>85%</span></div>
+      <div class="mini-line"><span>Sold Jobs</span><span>9</span><span>17</span></div></div>
+      <div class="card-text"><h3>Plumbing scorecard</h3><p>Open the Plumbing sheet directly with the same frozen headers.</p><span class="card-arrow" aria-hidden="true">→</span></div></a></div></section>
+       <section class="archive"><div><h2>Earlier variants <span>v3</span></h2><p>Compare the previous grid, switcher, collapsible sections, trends and compact print layouts.</p></div>
+         <a href="v3/index.html">Open v3 gallery <span aria-hidden="true">→</span></a></section>
+       <footer class="build-line"><span>Anonymized sample data</span><span>Build: sheet replica v4 (Dec 5, 2026)</span></footer></main></body></html>

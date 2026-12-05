@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>Scorecard — Plumbing · Weekly 2026</title><style>* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #16191f;
+  background: white;
+  --navy: #232652;
+  --rule: #eaebec;
+  --pad: 18px;
+  --sheet-width: 1470px;
+}
+body { margin: 0; }
+button, select, input { font: inherit; }
+button, select { background: #fff; color: #242632; border: 1px solid #bcc0c6; border-radius: 4px; }
+button, select, .check { cursor: pointer; }
+button { padding: 5px 10px; }
+button:hover, select:hover { border-color: #626979; }
+:focus-visible { outline: 2px solid #3267b2; outline-offset: 1px; }
+.banner { font-size: 12px; line-height: 1.5; color: #454753; background: #f4f4f6; padding: 8px var(--pad); border-bottom: 1px solid #dedfe3; }
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 15px var(--pad) 12px; }
+.intro a { font-size: 12px; color: #41466d; text-underline-offset: 3px; }
+h1 { color: #20223c; font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.45px; }
+.toolbar { font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 6px var(--pad) 10px; background: white; }
+.department, .check, .density, .buttons, .segmented { display: inline-flex; align-items: center; gap: 6px; }
+.department select { padding: 4px 22px 4px 7px; max-width: 100%; }
+.check input { accent-color: var(--navy); }
+.density { gap: 8px; }
+.segmented { gap: 0; }
+.segmented button { border-radius: 0 4px 4px 0; }
+.segmented button:first-child { border-radius: 4px 0 0 4px; }
+.segmented button + button { margin-left: -1px; }
+.segmented button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; z-index: 1; }
+.legend { font-size: 12px; line-height: 1.55; display: flex; flex-wrap: wrap; gap: 3px 20px; padding: 0 var(--pad) 9px; color: #434550; }
+.legend b { color: #242632; margin-right: 4px; }
+.swatch { display: inline-block; width: 10px; height: 10px; margin: 0 1px 0 5px; border: 1px solid #9998; }
+.swatch.good, #sheet .week-good { background: #e1efdf; }
+.swatch.warn, #sheet .week-warn { background: #fff0cd; }
+.swatch.bad, #sheet .week-bad { background: #f8dedc; }
+
+.sheet-viewport {
+  overflow: auto; margin-inline: var(--pad); border: 1px solid #d0d1d5;
+  max-height: calc(100vh - 164px); max-height: max(48vh, calc(100dvh - 164px));
+  scrollbar-color: #a9abb7 #f4f4f6;
+}
+body[data-variant="1"] .sheet-viewport { max-height: max(52vh, calc(100dvh - 106px)); }
+body[data-variant="4"] .sheet-viewport { max-height: max(47vh, calc(100dvh - 188px)); }
+body[data-variant="2"] { min-width: var(--sheet-width); }
+body[data-variant="2"] :is(.banner,.intro,.toolbar) { max-width: 100vw; }
+body[data-variant="2"] .notes { max-width: calc(100vw - 2 * var(--pad)); }
+body[data-variant="2"] .toolbar { position: sticky; top: 0; left: 0; z-index: 9; border-bottom: 1px solid #dcdee3; padding-block: 8px; }
+body[data-variant="2"] .sheet-viewport { overflow: visible; margin-inline: 0; max-height: none; border: 0; width: var(--sheet-width); }
+body[data-variant="2"] #sheet thead th { top: var(--toolbar-height, 44px); }
+#sheet {
+  width: var(--sheet-width); table-layout: fixed; border-collapse: separate; border-spacing: 0;
+  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.16; color: #000;
+}
+#sheet col.div-col { width: 66px; }
+#sheet col.label-col { width: 255px; }
+#sheet col.owner-col { width: 75px; }
+#sheet col.week-col { width: 74px; }
+#sheet col.goal-col { width: 88px; }
+#sheet th, #sheet td {
+  font-weight: 400; height: 21px; padding: 1px 3px; text-align: center; vertical-align: middle;
+  background: #fff; border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid #f2f2f3;
+}
+#sheet thead th {
+  position: sticky; top: 0; z-index: 4; background: #666; color: white; font-weight: 700;
+  height: 35px; padding: 2px 4px; border-color: #666; white-space: normal; line-height: 1.05;
+}
+#sheet .div, #sheet .label, #sheet .owner { position: sticky; z-index: 2; }
+#sheet .div { left: 0; }
+#sheet .label { left: 66px; text-align: left; white-space: pre-wrap; }
+#sheet .owner { left: 321px; font-weight: 700; border-right-color: #9c9da3; }
+#sheet thead :is(.div,.label,.owner) { z-index: 6; }
+#sheet tbody .div { text-align: left; white-space: nowrap; text-overflow: clip; overflow: hidden; }
+#sheet .block-start { border-left: 1px solid #000; }
+#sheet .section > * { height: 21px; background: var(--navy); color: #fff; font-weight: 700; border-color: var(--navy); }
+#sheet tbody:first-of-type .section:first-child > * { height: 28px; }
+#sheet .section .label { white-space: normal; }
+#sheet .section .block-start { border-left-color: #000; }
+#sheet .bold-label .label, #sheet .bold-values .value, #sheet .total-row > *, #sheet .target { font-weight: bold; }
+#sheet .subrow .label { background: #fce5cd; font-style: italic; }
+#sheet .status { text-align: left; padding-left: 4px; }
+#sheet .goal-block.on-track { background: #6aa84f; border-color: #6aa84f; }
+#sheet .goal-block.on-track-light { background: #b6d7a8; border-color: #b6d7a8; }
+#sheet .goal-block.at-risk, #sheet .goal-block.off-track { background: #ffff00; border-color: #ffff00; }
+#sheet .approx { font-size: .76em; vertical-align: 2px; }
+.section-button { display: flex; gap: 5px; align-items: center; width: 100%; text-align: left; padding: 0; line-height: inherit; color: inherit; font: inherit; font-weight: bold; border: 0; background: transparent; }
+.section-button:focus-visible { outline-color: #fff; outline-offset: 0; }
+.chevron {
+  flex: none; width: 0; height: 0; margin-inline: 2px;
+  border-style: solid; border-width: 4px 0 4px 5px;
+  border-color: transparent transparent transparent currentColor;
+}
+.section-button[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+#sheet .week { font-variant-numeric: tabular-nums; }
+#sheet .delta {
+  display: table; margin: 0 auto; padding: 0 3px; border-radius: 2px;
+  font: 10px/1.15 Arial, sans-serif; white-space: nowrap;
+}
+#sheet .up-good { color: #195d38; background: #e0eee2; }
+#sheet .down-bad { color: #922e29; background: #f7e4e0; }
+#sheet .neutral { color: #515660; background: #ebedf0; }
+body[data-density="compact"] #sheet { font-size: 11px; line-height: 1.12; }
+body[data-density="compact"] #sheet tbody :is(td,th) { height: 16px; padding-block: 0; }
+body[data-density="compact"] #sheet thead th { height: 29px; }
+[hidden] { display: none !important; }
+#reconciliation { color: #244b34; font-size: 12px; line-height: 1.5; margin: 9px var(--pad) 0; }
+#reconciliation:empty { display: none; }
+.notes {
+  margin: 20px var(--pad) 12px; padding-top: 14px; border-top: 1px solid #d7d8de;
+  display: grid; grid-template-columns: minmax(260px,1.5fr) minmax(180px,.85fr) minmax(230px,1fr);
+  gap: 12px 35px; font-size: 12px; line-height: 1.45; color: #4a4c56;
+}
+.notes h2 { font-size: 13px; color: #242632; margin: 0 0 7px; }
+.notes p, .notes dl, .notes ul { margin: 0; }
+.notes p + p { margin-top: 6px; }
+.definitions div { margin: 0 0 2px; }
+.definitions dt, .definitions dd { display: inline; margin: 0; }
+.definitions dt { font-weight: 700; margin-right: 6px; }
+.notes .fee-note { margin-top: 7px; }
+.minimums { padding: 0; list-style: none; }
+.minimums li { margin-bottom: 3px; }
+.minimums b { margin-right: 4px; }
+.access { grid-column: 1 / -1; display: flex; gap: 6px 20px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid #e5e5e8; padding: 9px 0 2px; }
+.gallery { max-width: 840px; margin: 44px auto 36px; padding-inline: var(--pad); }
+.gallery h1 { font-size: 30px; }
+.gallery p { font-size: 15px; color: #4a4c56; margin: 9px 0 24px; }
+.cards { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px;
+  border: 1px solid #d9dae1; border-left: 4px solid var(--navy); border-radius: 2px;
+  color: var(--navy); text-decoration: none;
+}
+.card:hover { background: #f5f5f8; }
+.card small { display: block; font-size: 13px; line-height: 1.45; color: #535663; margin-top: 4px; }
+@media (max-width: 760px) {
+  :root { --pad: 8px; }
+  .notes { grid-template-columns: 1fr; gap: 15px; }
+  .intro { gap: 5px 12px; padding-block: 8px; }
+  h1 { font-size: 18px; }
+  .toolbar { gap: 6px 10px; }
+}
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { width: 100%; margin: 0; }
+  .toolbar, .intro a, .legend { display: none !important; }
+  .banner { font-size: 7pt; padding: 2pt 3pt; }
+  .intro { padding: 4pt 0; }
+  .intro h1 { font-size: 12pt; }
+  .sheet-viewport { margin: 0 !important; border: 0; width: 100% !important; max-height: none !important; overflow: visible !important; }
+  #sheet { width: 100%; font-size: 7.3pt !important; line-height: 1.1; }
+  #sheet col.div-col { width: 4.4898%; }
+  #sheet col.label-col { width: 17.3469%; }
+  #sheet col.owner-col { width: 5.1020%; }
+  #sheet col.week-col { width: 5.0340%; }
+  #sheet col.goal-col { width: 5.9864%; }
+  #sheet :is(th,td) { position: static !important; padding: 0 1.2pt; }
+  #sheet tbody :is(th,td) { height: 10.1pt !important; }
+  #sheet thead { display: table-header-group; }
+  #sheet thead th { height: 19pt !important; }
+  #sheet tr { break-inside: avoid; }
+  #sheet .section { break-after: avoid; }
+  #reconciliation { margin: 5pt 0 0; font-size: 8pt; }
+  .notes { margin: 7pt 0 0; padding-top: 5pt; grid-template-columns: 1.45fr .9fr 1fr; font-size: 7.2pt; gap: 5pt 14pt; }
+  .notes section { break-inside: avoid; }
+  .notes h2 { font-size: 8pt; margin-bottom: 2pt; }
+  .access { padding-top: 3pt; }
+}
+</style></head><body data-variant="1" data-density="comfortable">
+<aside class="banner">Design preview. Sample data: Plumbing W48 matches a read-only Apollo CRM pull; other weeks and departments are derived from Tower&#x27;s read-only CRM cache (revenue incl. fee-only jobs; sold at current minimums). Technician and owner names anonymized. Illustrative, not an official report.</aside><header class="intro"><a href="index.html">‹ All previews</a><h1 id="title">Scorecard — Plumbing · Weekly 2026</h1></header>
+    <main><div class="sheet-viewport" id="sheet-viewport" tabindex="0" role="region" aria-label="Weekly scorecard table">
+    <table id="sheet" aria-label="Weekly 2026 scorecard"></table></div>
+    <p id="reconciliation" aria-live="polite"></p></main><footer class="notes">
+    <section><h2>Metric definitions</h2>
+    <dl class="definitions">
+    <div><dt>Appointments</dt><dd>Non-cancelled jobs.</dd></div>
+    <div><dt>Revenue/Gross</dt><dd>Sale on all non-cancelled jobs, including fee-only jobs. Equals CRM Invoiced.</dd></div>
+    <div><dt>Sold</dt><dd>Jobs with a sale at or above the department’s current minimum.</dd></div>
+    <div><dt>ADL</dt><dd>Revenue ÷ appointments.</dd></div>
+    <div><dt>AVT</dt><dd>Revenue ÷ sold.</dd></div>
+    <div><dt>Closing Ratio</dt><dd>Sold ÷ appointments.</dd></div>
+    <div><dt>Cash Collected</dt><dd>Collected amount on non-cancelled jobs.</dd></div>
+    <div><dt>Cancelation amount</dt><dd><small>~</small> approximate: Tower count of cancelled jobs. Plumbing Week 48 uses the CRM header.</dd></div>
+    <div><dt>Days worked</dt><dd>Days with ≥1 job. Totals sum tech-days.</dd></div>
+    </dl><p class="fee-note">Fee-only jobs: sale &gt; $0 but below the department's current minimum; counted in appointments and revenue, not in sold.</p></section>
+    <section><h2>Sold minimums</h2><ul class="minimums"><li><b>Plumbing</b> Reg $150, HE $150</li><li><b>Air Duct Cleaning</b> Res $130, Dryer $129, Com $130</li><li><b>Appliance Repair – Low End</b> $155</li><li><b>Appliance Repair – High End</b> $130</li><li><b>HVAC</b> $150</li><li><b>Electrical</b> $130</li></ul></section>
+    <section><h2>Monthly targets</h2><p>Plumbing uses the Monthly Target from the reference tab, Sep, in both month blocks. Other departments use Tower benchmark A for ADL and Closing Ratio where available.</p>
+    <p>Month blocks group weeks by their Monday. October covers Week 44 and November covers Weeks 45–48. Goal percentages use the weeks shown against the full monthly target.</p></section>
+    <div class="access"><span>Department leads/managers see their own departments; admins see all</span><span>Build: sheet replica (Dec 5, 2026)</span></div>
+    </footer><script type="application/json" id="weekly-data">{"meta":{"weeks":[{"n":44,"start":"2026-10-26"},{"n":45,"start":"2026-11-02"},{"n":46,"start":"2026-11-09"},{"n":47,"start":"2026-11-16"},{"n":48,"start":"2026-11-23"}],"groups":{"plumbing":"Plumbing"},"sold_minimums":{"plumbing":"Reg $150, HE $150","adc":"Res $130, Dryer $129, Com $130","ar_le":"$155","ar_he":"$130","hvac":"$150","electrical":"$130"}},"data":{"plumbing":{"2026-10-26":[{"tech":"Tech 1","kind":"tech","appts":9,"sold":1,"revenue":612.0,"collected":612.0,"cancelled":0,"fee_only":3,"days":4},{"tech":"Tech 3","kind":"tech","appts":7,"sold":2,"revenue":928.0,"collected":928.0,"cancelled":0,"fee_only":2,"days":6},{"tech":"Unassigned","kind":"unassigned","appts":1,"sold":0,"revenue":0.0,"collected":0.0,"cancelled":12,"fee_only":0,"days":1},{"tech":"Tech 2","kind":"tech","appts":11,"sold":6,"revenue":2309.0,"collected":1909.0,"cancelled":0,"fee_only":0,"days":7}],"2026-11-02":[{"tech":"Tech 1","kind":"tech","appts":10,"sold":4,"revenue":12536.5,"collected":12536.5,"cancelled":0,"fee_only":0,"days":6},{"tech":"Tech 6","kind":"tech","appts":1,"sold":0,"revenue":149.0,"collected":149.0,"cancelled":0,"fee_only":1,"days":1},{"tech":"Tech 3","kind":"tech","appts":2,"sold":1,"revenue":325.0,"collected":325.0,"cancelled":0,"fee_only":0,"days":2},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"collected":0.0,"cancelled":5,"fee_only":0,"days":0},{"tech":"Tech 2","kind":"tech","appts":9,"sold":6,"revenue":3869.0,"collected":2995.0,"cancelled":0,"fee_only":0,"days":5}],"2026-11-09":[{"tech":"Tech 1","kind":"tech","appts":7,"sold":7,"revenue":6321.69,"collected":6321.69,"cancelled":0,"fee_only":0,"days":6},{"tech":"Tech 6","kind":"tech","appts":2,"sold":1,"revenue":634.0,"collected":485.0,"cancelled":0,"fee_only":1,"days":2},{"tech":"Tech 4","kind":"tech","appts":4,"sold":4,"revenue":2049.5,"collected":1487.5,"cancelled":0,"fee_only":0,"days":4},{"tech":"Tech 3","kind":"tech","appts":3,"sold":3,"revenue":1215.0,"collected":1215.0,"cancelled":0,"fee_only":0,"days":3},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"collected":0.0,"cancelled":7,"fee_only":0,"days":0},{"tech":"Tech 2","kind":"tech","appts":6,"sold":3,"revenue":5228.0,"collected":3760.0,"cancelled":0,"fee_only":2,"days":5}],"2026-11-16":[{"tech":"Tech 1","kind":"tech","appts":6,"sold":4,"revenue":2870.65,"collected":2870.65,"cancelled":0,"fee_only":2,"days":6},{"tech":"Tech 6","kind":"tech","appts":2,"sold":1,"revenue":330.0,"collected":330.0,"cancelled":0,"fee_only":1,"days":2},{"tech":"Tech 4","kind":"tech","appts":1,"sold":0,"revenue":0.0,"collected":0.0,"cancelled":0,"fee_only":0,"days":1},{"tech":"Tech 3","kind":"tech","appts":4,"sold":2,"revenue":1542.0,"collected":1423.0,"cancelled":0,"fee_only":2,"days":3},{"tech":"Unassigned","kind":"unassigned","appts":0,"sold":0,"revenue":0.0,"collected":0.0,"cancelled":2,"fee_only":0,"days":0},{"tech":"Tech 2","kind":"tech","appts":5,"sold":2,"revenue":1849.0,"collected":1849.0,"cancelled":0,"fee_only":1,"days":4}],"2026-11-23":[{"tech":"Tech 1","kind":"tech","appts":4,"sold":4,"revenue":1903.71,"collected":1703.71,"cancelled":null,"fee_only":0,"days":3},{"tech":"Tech 4","kind":"tech","appts":3,"sold":2,"revenue":852.75,"collected":703.75,"cancelled":null,"fee_only":1,"days":3},{"tech":"Tech 3","kind":"tech","appts":6,"sold":6,"revenue":2090.0,"collected":1740.0,"cancelled":null,"fee_only":0,"days":5},{"tech":"OOSA (out of area)","kind":"oosa","appts":2,"sold":1,"revenue":599.0,"collected":599.0,"cancelled":null,"fee_only":1,"days":2},{"tech":"Tech 2","kind":"tech","appts":5,"sold":4,"revenue":2646.0,"collected":851.0,"cancelled":null,"fee_only":0,"days":4}]}},"plumbing_w48_check":{"team":{"appts":20,"sold":17,"closing":0.85,"revenue":8091.46,"adl":404.57,"avg_ticket":475.97,"cancels":11,"potentials":54,"tech_days":17,"collected":5597.46}}}</script>
+<script>
+const SheetModel = (() => {
+  const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const dollars = new Intl.NumberFormat("en-US", {
+    style: "currency", currency: "USD", maximumFractionDigits: 0, minimumFractionDigits: 0
+  });
+  const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
+  const percent2 = new Intl.NumberFormat("en-US", {
+    style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const formats = { count: whole, money: dollars, ratio: percent, ratio2: percent2 };
+  function format(value, type) {
+    return value == null ? "" : formats[type].format(value);
+  }
+  function divide(numerator, denominator) {
+    return numerator != null && denominator > 0 ? numerator / denominator : null;
+  }
+  function status(value, target, lower = false) {
+    const progress = divide(value, target);
+    if (progress == null) return null;
+    if (lower) {
+      if (progress <= 1) return "On track";
+      return progress <= 1.2 ? "At risk" : "Off track";
+    }
+    if (progress >= 1) return "On track";
+    return progress >= 0.8 ? "At risk" : "Off track";
+  }
+
+  const metrics = {
+    revenue:  { label: "Revenue/Gross", format: "money", style: "bold-label" },
+    collected:{ label: "Cash Collected", format: "money", light: true },
+    adl:      { label: "ADL", format: "money" },
+    cancelled:{ label: "Cancelation amount", lower: true },
+    cancelPct:{ label: "Cancelation %", format: "ratio", lower: true },
+    active:   { label: "Tech working (Active)" },
+    appts:    { label: "Appointments (Run)" },
+    perTech:  { label: "Jobs per Tech" },
+    avt:      { label: "AVT (average value per ticket)", format: "money" },
+    closing:  { label: "Closing Ratio", format: "ratio", light: true },
+    sold:     { label: "Sold Jobs", light: true },
+    fee_only: { label: "Fee-only jobs (< minimum)" },
+    days:     { label: "Days worked" }
+  };
+  const plumbingTargets = {
+    revenue: 100000, collected: 100000, adl: 722, cancelled: 70, cancelPct: 0.09,
+    active: 10, appts: 181, perTech: 26, avt: 1202, closing: 0.60, sold: 108
+  };
+  const targets = {
+    plumbing: plumbingTargets, adc: {}, hvac: {},
+    ar_le: { adl: 280, closing: 0.50 }, ar_he: { adl: 1000, closing: 0.50 },
+    electrical: { adl: 500, closing: 0.65 }
+  };
+  const missing = (label, owner, extra = {}) => ({ label, owner, ...extra });
+  const measure = key => ({ key, owner: "C", ...metrics[key] });
+  const recruiting = [
+    "Number of Hired Technicians", "Number of Active Technicians", "Interviews",
+    "Onboarded for the Test Jobs", "Hired (after 10 jobs)", "Terminated"
+  ];
+  const quality = ["NPS", "CSAT", "Chargebacks", "SAL", "Tech no shows"];
+  const reviews = ["Negative reviews number", "Positive reviews number total", "Average rating on review sites"];
+  function breakdown(label) {
+    return ["A", "B", "C"].map((tier, index) =>
+      missing("4" + tier + " " + label, ["D", "C", "E"][index], { style: "sub" })
+    );
+  }
+  const sections = [
+    ["recruiting", 1, "RECRUITING", recruiting.map(label => missing(label, "A"))],
+    ["calls", 2, "CALL CENTER", [
+      missing("New Customers Calls", "B"), missing("Existing Customers Calls", "B"),
+      missing("Inbound Calls (calls/Department)", "B", { aside: "Calls By Departments" }),
+      missing("Outbound Calls", "B"), missing("Outbound Booked amount", "B"),
+      missing("Saved cancelled jobs", "B")
+    ]],
+    ["marketing", 2, "MARKETING", [
+      missing("Potentials", "C", { style: "bold-values" }), ...breakdown("Potentials"),
+      missing("Booked Leads", "F", { style: "bold-values" }), ...breakdown("Booked"),
+      missing("Booking Ratio", "F", { style: "bold-values", format: "ratio" }),
+      missing("ADP", "C", { format: "money" })
+    ]],
+    ["finance", 3, "FINANCE", [
+      measure("revenue"), measure("collected"),
+      missing("Financing", "C", { format: "money" }), missing("Financing %", "C", { format: "ratio2" }),
+      missing("Team Follow up Sells", "C"), missing("Team Follow up Sells  % from TTL sales", "C", { format: "ratio" })
+    ]],
+    ["service", 4, "SERVICE FULLFILMENT", [
+      ...["adl", "cancelled", "cancelPct", "active", "appts", "perTech"].map(measure),
+      missing("Run to Book", "C", { format: "ratio" })
+    ]],
+    ["sales", 4, "SALES", ["avt", "closing", "sold", "fee_only"].map(measure)],
+    ["quality", 5, "QUALITY AND REPUTATION", [
+      ...quality.map(label => missing(label, "G")), ...reviews.map(label => missing(label, "H"))
+    ]]
+  ];
+  const technicianMetrics = [
+    ["appts", "Appointments (Run)"], ["sold", "Sold Jobs"], ["fee_only", "Fee-only jobs"],
+    ["revenue", "Revenue/Gross"], ["collected", "Cash Collected"], ["adl", "ADL"],
+    ["closing", "Closing Ratio"], ["avt", "AVT"], ["days", "Days worked"]
+  ];
+
+  const activity = ["appts", "sold", "fee_only", "days", "cancelled", "revenue", "collected"];
+  const sum = (items, key) => items.reduce((total, item) => total + item[key], 0);
+  function sumComplete(items, key) {
+    return items.every(item => item[key] != null) ? sum(items, key) : null;
+  }
+  function aggregateWeek(rows) {
+    if (!rows.length) return null;
+    const activeTechnicians = new Set(
+      rows.filter(r => r.kind === "tech" && r.appts > 0).map(r => r.tech)
+    );
+    return {
+      appts: sumComplete(rows, "appts"), sold: sumComplete(rows, "sold"),
+      fee_only: sumComplete(rows, "fee_only"), days: sumComplete(rows, "days"),
+      revenueCents: sumMoney(rows, "revenue"), collectedCents: sumMoney(rows, "collected"),
+      cancelled: sumComplete(rows, "cancelled"), potentials: null, active: activeTechnicians.size
+    };
+  }
+  function sumMoney(rows, key) {
+    if (rows.some(row => row[key] == null)) return null;
+    return rows.reduce((total, row) => total + Math.round(row[key] * 100), 0);
+  }
+  function pool(weeks) {
+    const present = weeks.filter(Boolean);
+    if (!present.length) return null;
+    const total = {};
+    for (const key of Object.keys(present[0])) total[key] = sumComplete(present, key);
+    // A period-wide cancellation percentage needs potential counts for every week.
+    if (present.length !== weeks.length) total.potentials = null;
+    return total;
+  }
+  function metricValue(key, counts, periods) {
+    if (!counts || !key) return null;
+    const revenue = counts.revenueCents == null ? null : counts.revenueCents / 100;
+    switch (key) {
+      case "revenue": return revenue;
+      case "collected": return counts.collectedCents == null ? null : counts.collectedCents / 100;
+      case "adl": return divide(revenue, counts.appts);
+      case "avt": return divide(revenue, counts.sold);
+      case "closing": return divide(counts.sold, counts.appts);
+      case "perTech": return divide(counts.appts, counts.active);
+      case "cancelPct": return divide(counts.cancelled, counts.potentials);
+      case "active": return Math.round(counts.active / periods);
+      default: return counts[key] ?? null;
+    }
+  }
+  function timeline(weeks, blocks) {
+    return { weeks, months: blocks.map(block => pool(block.map(index => weeks[index]))) };
+  }
+  function sheetRow(def, series, context, detail = false) {
+    const { key = "", style = "plain", format = "count", light = false, lower = false } = def;
+    const values = series.weeks.map(week => metricValue(key, week, 1));
+    const months = series.months.map((counts, index) => metricValue(key, counts, context.blocks[index].length));
+    const weekTarget = context.targets[key] ?? null;
+    const target = detail ? null : weekTarget;
+    const approxWeeks = values.map((value, index) =>
+      value != null && key === "cancelled" && index !== context.crmWeek
+    );
+    return {
+      key, label: def.label, owner: def.owner ? "Owner " + def.owner : "", aside: def.aside || "",
+      format, style, light, lower, values, months, target, weekTarget,
+      goals: months.map(value => divide(value, target)),
+      statuses: months.map(value => status(value, target, lower)),
+      approxWeeks, approxMonths: context.blocks.map(block => block.some(index => approxWeeks[index]))
+    };
+  }
+  function reconciliation(sections, index, header) {
+    const all = {};
+    for (const section of sections) {
+      for (const row of section.rows) {
+        if (row.key && (!section.perTech || row.label === "All jobs")) all[row.key] = row.values[index];
+      }
+    }
+    const matchCents = (a, b) => a != null && b != null && Math.round(a * 100) === Math.round(b * 100);
+    const ok = all.appts === header.appts && all.sold === header.sold && all.days === header.tech_days &&
+      all.cancelled === header.cancels && all.fee_only === 2 && matchCents(all.revenue, header.revenue) &&
+      matchCents(all.collected, header.collected) && matchCents(all.adl, header.adl) &&
+      matchCents(all.avt, header.avg_ticket) && Math.abs(all.closing - header.closing) < 0.000001;
+    const money = value => value == null ? "" : cents.format(value);
+    return {
+      ok,
+      text: (ok ? "Reconciles to CRM header ✓" : "CRM header mismatch") +
+        " · Plumbing, Week 48 · Appointments " + format(all.appts, "count") +
+        " · Sold " + format(all.sold, "count") + " · Revenue " + money(all.revenue) +
+        " · Cash Collected " + money(all.collected) + " · Closing " + format(all.closing, "ratio") +
+        " · ADL " + money(all.adl) + " · AVT " + money(all.avt) +
+        " · Fee-only " + format(all.fee_only, "count") + " · Tech-days " + format(all.days, "count") +
+        " · Cancelation amount " + format(all.cancelled, "count")
+    };
+  }
+  function build(payload, dept) {
+    const calendar = payload.meta.weeks;
+    const byMonth = new Map();
+    calendar.forEach((week, index) => {
+      const month = week.start.slice(0, 7);
+      if (!byMonth.has(month)) byMonth.set(month, []);
+      byMonth.get(month).push(index);
+    });
+    const blocks = Array.from(byMonth.values());
+    const raw = calendar.map(week => payload.data[dept][week.start] || []);
+    const allWeeks = raw.map(aggregateWeek);
+    const crmWeek = dept === "plumbing" ? calendar.findIndex(week => week.n === 48) : -1;
+    const header = payload.plumbing_w48_check.team;
+    if (crmWeek >= 0 && allWeeks[crmWeek]) {
+      allWeeks[crmWeek].cancelled = header.cancels;
+      allWeeks[crmWeek].potentials = header.potentials;
+    }
+    const context = { blocks, crmWeek, targets: targets[dept] };
+    const allSeries = timeline(allWeeks, blocks);
+    const result = sections.map(([id, div, title, defs]) => ({
+      id, div: "Div " + div, title, perTech: false, rows: defs.map(def => sheetRow(def, allSeries, context))
+    }));
+
+    const records = raw.flat();
+    const technicians = new Set(records
+      .filter(row => row.kind === "tech" && activity.some(key => row[key] != null && row[key] !== 0))
+      .map(row => row.tech));
+    const groups = [];
+    function addGroup(label, style, predicate) {
+      const series = timeline(raw.map(week => aggregateWeek(week.filter(predicate))), blocks);
+      groups.push({ label, style, series });
+    }
+    const sorted = [...technicians].sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+    for (const label of sorted) addGroup(label, "sub", row => row.kind === "tech" && row.tech === label);
+    addGroup("Team (technicians)", "total", row => row.kind === "tech");
+    addGroup("OOSA (out of area)", "sub", row => row.kind === "oosa");
+    if (records.some(row => row.kind === "unassigned")) {
+      addGroup("Unassigned", "sub", row => row.kind === "unassigned");
+    }
+    groups.push({ label: "All jobs", style: "total", series: allSeries });
+    for (const [key, label] of technicianMetrics) {
+      result.push({
+        id: "by-" + key, div: "Div 6", title: "BY TECHNICIAN · " + label, perTech: true,
+        rows: groups.map(group => sheetRow(
+          { key, format: metrics[key].format, style: group.style, label: group.label },
+          group.series, context, true
+        ))
+      });
+    }
+    return { sections: result, reconciliation: crmWeek >= 0 ? reconciliation(result, crmWeek, header) : null };
+  }
+  return { build, format, status };
+})();
+
+// One table is shared by all five views so that controls never change its arithmetic.
+(() => {
+  const monthNames = ["OCT", "NOV"];
+  const monthLabels = ["Oct", "Nov"];
+  const summaryRoles = ["goal", "month", "target", "status"];
+  const sectionState = new Map();
+  const styleClasses = {
+    plain: "", "bold-label": "bold-label", "bold-values": "bold-values",
+    sub: "subrow", total: "total-row"
+  };
+  const trendTones = {"On track": "week-good", "At risk": "week-warn", "Off track": "week-bad"};
+  const summaryTones = {"On track": "on-track", "At risk": "at-risk", "Off track": "off-track"};
+  const pct = new Intl.NumberFormat("en-US", {style: "percent", maximumFractionDigits: 0});
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function weekRange(week) {
+    const end = new Date(week.start + "T00:00:00Z");
+    end.setUTCDate(end.getUTCDate() + 6);
+    return "Mon " + week.start + " – Sun " + end.toISOString().slice(0, 10);
+  }
+
+  function columns(weeks) {
+    return monthNames.map((month, mi) => {
+      const prefix = mi === 0 ? "-10-" : "-11-";
+      const block = weeks.map((week, wi) => ({...week, wi, role: "week", month, mi}))
+        .filter(week => week.start.includes(prefix));
+      block.forEach((week, i) => {
+        week.first = i === 0;
+        week.caption = "Week " + week.n;
+        week.title = weekRange(week);
+      });
+      const labels = ["% of Goal - " + monthLabels[mi], month, "Monthly Target", ""];
+      summaryRoles.forEach((role, i) => block.push({role, month, mi, caption: labels[i]}));
+      return block;
+    }).flat();
+  }
+
+  function divisionHeading(column) {
+    if (column.role === "week") {
+      const first = column.first ? ' class="block-start"' : "";
+      return `<th scope="col"${first} data-week="${column.n}" title="${column.title}">${column.caption}</th>`;
+    }
+    const label = column.role === "status" ? ` aria-label="${column.month} status"` : "";
+    return `<th scope="col" data-role="${column.role}" data-month="${column.month}"${label}>${column.caption}</th>`;
+  }
+
+  function weekChange(value, previous, lower) {
+    if (value == null || previous == null || previous === 0) return "";
+    const difference = (value - previous) / Math.abs(previous);
+    const magnitude = Math.abs(difference);
+    if (magnitude < 1e-12) return '<span class="delta neutral" title="Unchanged from the prior week">0%</span>';
+    const improving = lower ? difference < 0 : difference > 0;
+    const label = magnitude < 0.005 ? "&lt;1%" : pct.format(magnitude);
+    const direction = difference > 0 ? "▲" : "▼";
+    const tone = improving ? "up-good" : "down-bad";
+    return `<span class="delta ${tone}" title="Change from the prior week">${direction}${label}</span>`;
+  }
+
+  function number(value, format, approximate) {
+    if (value == null) return "";
+    const mark = approximate
+      ? '<small class="approx" title="approximate: Tower count of cancelled jobs">~</small>'
+      : "";
+    return mark + '<span class="number">' + escapeHtml(SheetModel.format(value, format)) + '</span>';
+  }
+
+  function weekCell(row, column, trends) {
+    const i = column.wi;
+    const value = row.values[i];
+    const classes = ["week", "value"];
+    if (column.first) classes.push("block-start");
+    let chip = "";
+    if (trends && value != null) {
+      if (i > 0) chip = weekChange(value, row.values[i - 1], row.lower);
+      if ((row.format === "ratio" || row.format === "ratio2") && row.weekTarget != null) {
+        const tone = trendTones[SheetModel.status(value, row.weekTarget, row.lower)];
+        if (tone) classes.push(tone);
+      }
+    }
+    return `<td class="${classes.join(" ")}" data-week="${column.n}" title="${column.title}">${number(value, row.format, row.approxWeeks[i])}${chip}</td>`;
+  }
+
+  function summaryCell(row, {month, mi, role}) {
+    const status = row.statuses[mi];
+    let tone = summaryTones[status] || "";
+    if (status === "On track" && row.light) tone = "on-track-light";
+    let content;
+    switch (role) {
+      case "goal": content = number(row.goals[mi], "ratio", false); break;
+      case "month": content = number(row.months[mi], row.format, row.approxMonths[mi]); break;
+      case "target": content = number(row.target, row.format, false); break;
+      case "status": content = escapeHtml(status); break;
+    }
+    return `<td class="goal-block value ${role} ${tone}" data-month="${month}" data-role="${role}">${content}</td>`;
+  }
+
+  function dataRow(row, id, hidden, cols, trends) {
+    const label = escapeHtml(row.label);
+    const aside = escapeHtml(row.aside);
+    const owner = escapeHtml(row.owner);
+    const style = styleClasses[row.style] || "";
+    const asideTitle = aside ? ` title="${aside}"` : "";
+    return `<tr id="${id}" data-label="${label}" data-metric="${escapeHtml(row.key)}" class="${style}"${hidden ? " hidden" : ""}>` +
+      `<td class="div"${asideTitle}>${aside}</td><th scope="row" class="label">${label}</th><td class="owner">${owner}</td>` +
+      cols.map(col => col.role === "week" ? weekCell(row, col, trends) : summaryCell(row, col)).join("") +
+      "</tr>";
+  }
+
+  function sectionBody(section, cols, variant, hideEmpty) {
+    const id = escapeHtml(section.id);
+    const title = escapeHtml(section.title);
+    const collapsible = variant === 3;
+    const defaultOpen = !section.perTech || section.id === "by-appts";
+    const expanded = !collapsible || (sectionState.get(section.id) ?? defaultOpen);
+    const rows = hideEmpty
+      ? section.rows.filter(row => row.values.some(value => value != null) || row.months.some(value => value != null))
+      : section.rows;
+    if (!rows.length) return "";
+    const ids = rows.map((_, i) => "row-" + id + "-" + i);
+    const label = collapsible
+      ? `<button type="button" class="section-button" aria-expanded="${expanded}" aria-controls="${ids.join(" ")}"><span class="chevron" aria-hidden="true"></span>${title}</button>`
+      : title;
+    const fill = cols.map(col => `<td${col.first ? ' class="block-start"' : ""}></td>`).join("");
+    return `<tbody data-section="${id}"><tr class="section"><td class="div">${escapeHtml(section.div)}</td>` +
+      `<th class="label" scope="rowgroup">${label}</th><td class="owner"></td>${fill}</tr>` +
+      rows.map((row, i) => dataRow(row, ids[i], !expanded, cols, variant === 4)).join("") + "</tbody>";
+  }
+
+  function toggleBody(body, expanded) {
+    const button = body.querySelector(".section-button");
+    if (!button) return;
+    button.setAttribute("aria-expanded", String(expanded));
+    for (let i = 1; i < body.rows.length; i++) body.rows[i].hidden = !expanded;
+    sectionState.set(body.dataset.section, expanded);
+  }
+
+  window.setAllSections = function (expanded) {
+    for (const body of document.getElementById("sheet").tBodies) toggleBody(body, expanded);
+  };
+
+  window.renderSheet = function (payload, department, variant, hideEmpty = false) {
+    variant = Number(variant);
+    const sheet = document.getElementById("sheet");
+    const model = SheetModel.build(payload, department);
+    const cols = columns(payload.meta.weeks);
+    const widths = cols.map(col => `<col class="${col.role === "week" ? "week-col" : "goal-col"}">`).join("");
+    sheet.innerHTML = '<colgroup><col class="div-col"><col class="label-col"><col class="owner-col">' + widths + '</colgroup>' +
+      '<thead><tr><th scope="col" class="div">Div</th><th scope="col" class="label" aria-label="Metric"></th>' +
+      '<th scope="col" class="owner">Metric <br>Owner</th>' + cols.map(divisionHeading).join("") + '</tr></thead>' +
+      model.sections.map(section => sectionBody(section, cols, variant, variant === 2 && hideEmpty)).join("");
+    sheet.onclick = variant === 3 ? event => {
+      const header = event.target.closest("tr.section");
+      if (!header) return;
+      const button = header.querySelector(".section-button");
+      toggleBody(header.parentElement, button.getAttribute("aria-expanded") !== "true");
+    } : null;
+
+    const note = document.getElementById("reconciliation");
+    note.hidden = !model.reconciliation;
+    note.textContent = model.reconciliation?.text || "";
+    note.dataset.reconciles = String(model.reconciliation?.ok === true);
+  };
+})();
+
+(() => {
+  const variant = Number(document.body.dataset.variant);
+  const payload = JSON.parse(document.getElementById('weekly-data').textContent);
+  const department = document.getElementById('department');
+  const filter = document.getElementById('hide-empty');
+  const title = document.getElementById('title');
+  const toolbar = document.getElementById('toolbar');
+
+  function render() {
+    const key = department ? department.value : 'plumbing';
+    title.textContent = 'Scorecard — ' + payload.meta.groups[key] + ' · Weekly 2026';
+    document.title = title.textContent;
+    renderSheet(payload, key, variant, Boolean(filter?.checked));
+  }
+  department?.addEventListener('change', render);
+  filter?.addEventListener('change', render);
+  if (variant === 2) {
+    const updateOffset = () => {
+      document.body.style.setProperty('--toolbar-height', toolbar.getBoundingClientRect().height + 'px');
+    };
+    new ResizeObserver(updateOffset).observe(toolbar);
+    updateOffset();
+  }
+  if (variant === 3) {
+    document.getElementById('expand-all').addEventListener('click', () => setAllSections(true));
+    document.getElementById('collapse-all').addEventListener('click', () => setAllSections(false));
+  }
+  if (variant === 5) {
+    const densities = ['comfortable', 'compact'];
+    for (const density of densities) {
+      document.getElementById('density-' + density).addEventListener('click', () => {
+        document.body.dataset.density = density;
+        for (const item of densities) {
+          document.getElementById('density-' + item).setAttribute('aria-pressed', String(item === density));
+        }
+      });
+    }
+    document.getElementById('print').addEventListener('click', () => window.print());
+  }
+  render();
+})();
+
+</script></body></html>
